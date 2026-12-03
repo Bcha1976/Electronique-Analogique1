@@ -4,7 +4,7 @@ Site web d'un cours ouvert d'électronique analogique pour élèves ingénieurs 
 
 *An open course website on analog electronics for engineering students, in French and in English (English edition « Analog Electronics 1 » in [`en/`](https://bcha1976.github.io/Electronique-Analogique1/en/)). Licensed under CC BY 4.0.*
 
-**Auteur :** Bacem Chaabane, Département d'Électronique Industrielle, ENISO (École Nationale d'Ingénieurs de Sousse), 2026/2027
+**Auteur :** Bassem CHAABANE, Département d'Électronique Industrielle, ENISO (École Nationale d'Ingénieurs de Sousse), 2026/2027
 **Licence :** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.fr)
 
 ## Contenu
@@ -21,7 +21,7 @@ Le site est entièrement statique (HTML, CSS et un peu de JavaScript, sans bibli
 
 ## Licence et attribution
 
-Le contenu pédagogique original de ce site (textes, explications, progression, figures, exercices et corrigés, explorateurs interactifs) est © 2026 Bacem Chaabane, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Le texte officiel de la licence figure dans le fichier [LICENSE](LICENSE).
+Le contenu pédagogique original de ce site (textes, explications, progression, figures, exercices et corrigés, explorateurs interactifs) est © 2026 Bassem CHAABANE, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Le texte officiel de la licence figure dans le fichier [LICENSE](LICENSE).
 
 Chacun est libre d'utiliser, de partager, d'adapter et de réutiliser ce matériel, à toutes fins, y compris commerciales, à condition :
 
@@ -31,7 +31,7 @@ Chacun est libre d'utiliser, de partager, d'adapter et de réutiliser ce matéri
 
 Attribution suggérée :
 
-> *Électronique Analogique 1*, Bacem Chaabane (ENISO), licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+> *Électronique Analogique 1*, Bassem CHAABANE (ENISO), licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 ## Matériel de tiers
 

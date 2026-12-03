@@ -170,3 +170,19 @@ html[lang="en"] .lab>h3::before{content:"EXPLORER"}
 .foot-more .fb-msg{max-width:760px;margin:2px 0 8px;font-size:13px;line-height:1.6;color:#3f4a57}
 @media (max-width:720px){.foot-more{margin-top:-10px;padding:0 16px 20px;text-align:center}.foot-more .fb-msg{margin-left:auto;margin-right:auto}}
 @media print{.foot-more{display:none}}
+
+/* Résumé du chapitre (livret) */
+details.resume{margin:1.1em 0;padding:0;background:var(--bgblue);border-left:3px solid var(--navy)}
+details.resume>summary{cursor:pointer;list-style:none;padding:10px 16px;font:700 12.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+details.resume>summary::-webkit-details-marker{display:none}
+details.resume>summary::before{content:"▸ ";color:var(--accent)}
+details.resume[open]>summary::before{content:"▾ "}
+details.resume .rs-in{padding:0 16px 12px}
+details.resume .rs-in p{margin:.5em 0}
+details.resume .rs-k{color:var(--navy);font-family:var(--sans)}
+details.resume .rs-go{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8em}
+.resume-sum{margin:1.2em 0 2em;padding:12px 18px;background:var(--bgblue);border-left:3px solid var(--navy)}
+.resume-sum h2{font:700 18px/1.3 var(--sans);color:var(--navy);margin:.4em 0}
+.resume-sum p,.resume-sum li{font-size:.97em}
+.eqc{text-align:center}
+.qf{white-space:nowrap}
