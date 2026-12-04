@@ -10,7 +10,11 @@
     var b = m[1], it = /^[A-Za-z]$/.test(b) || /^δ[a-z]$/.test(b);
     return '<tspan font-style="'+(it?'italic':'normal')+'">'+b+'</tspan>'+(m[2]?'<tspan baseline-shift="sub" font-size="72%">'+m[2]+'</tspan>':'');
   }
-  function T(x,y,s,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.fs||14)+'" fill="'+(o.c||C)+'" text-anchor="'+(o.a||'middle')+'" font-family="DejaVu Serif, Georgia, serif">'+(o.raw?s:lbl(s))+'</text>'; }
+  // Pages anglaises (<html lang="en">) : les quelques mots des schémas sont traduits.
+  var EN = document.documentElement.lang === 'en';
+  var MOTS = { 'Schéma du circuit':'Circuit diagram', 'quadripôle':'two-port', 'étage':'stage', 'étage 1':'stage 1', 'étage 2':'stage 2', 'vers la charge':'to the load' };
+  function tr(s){ return (EN && MOTS[s]) || s; }
+  function T(x,y,s,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.fs||14)+'" fill="'+(o.c||C)+'" text-anchor="'+(o.a||'middle')+'" font-family="DejaVu Serif, Georgia, serif">'+(o.raw?tr(s):lbl(s))+'</text>'; }
   function V(x,y,s,a){ return T(x,y,s,{c:G,fs:12.5,a:a||'middle',raw:true}); }
   function W(){ var p=[].slice.call(arguments), d='M'+p[0]+' '+p[1]; for(var i=2;i<p.length;i+=2) d+=' L'+p[i]+' '+p[i+1]; return '<path d="'+d+'" fill="none" stroke="'+C+'" stroke-width="1.8"/>'; }
   function dot(x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="'+C+'"/>'; }
@@ -35,7 +39,7 @@
   function Va(x,y1,y2,l,left){ return '<path d="M'+x+' '+(y2-4)+' L'+x+' '+(y1+10)+'" stroke="'+A+'" stroke-width="1.6" fill="none"/><path d="M'+(x-4)+' '+(y1+12)+' L'+x+' '+(y1+3)+' L'+(x+4)+' '+(y1+12)+'Z" fill="'+A+'"/>'+T(x+(left?-8:8),(y1+y2)/2+5,l,{a:left?'end':'start',c:A}); }
   // flèche de courant sur un fil horizontal (vers la droite)
   function Ia(x,y,l,left){ var d = left?-1:1; return '<path d="M'+(x-6*d)+' '+(y-5)+' L'+(x+6*d)+' '+y+' L'+(x-6*d)+' '+(y+5)+'Z" fill="'+A+'"/>'+T(x,y-9,l,{c:A}); }
-  function svg(w,h,body){ return '<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" role="img" aria-label="Schéma du circuit" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>'; }
+  function svg(w,h,body){ return '<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" role="img" aria-label="'+tr('Schéma du circuit')+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>'; }
 
   var S = EA1.sch = { lbl:lbl, T:T, V:V, W:W, dot:dot, term:term, Rh:Rh, Rv:Rv, Vs:Vs, Is:Is, Dv:Dv, Box:Box, Va:Va, Ia:Ia, svg:svg };
 
