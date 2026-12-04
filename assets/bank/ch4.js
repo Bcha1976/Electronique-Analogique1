@@ -181,7 +181,7 @@
        ['Oui : avec $β$ = 50, le point est au milieu de la droite de charge.',0,'Avec un autre exemplaire, il ne l’est plus : on ne choisit pas le $β$ du transistor monté.'],
        ['Oui, à condition de découpler $R_C$.',0,'Découpler $R_C$ n’a pas de sens pour la polarisation, et ne réduit pas la dépendance en $β$.'],
        ['Non, parce que $R_B$ est trop petite.',0,'Une $R_B$ plus grande réduit $I_C$, mais sa dépendance en $β$ reste totale.']] }),
-  tpl({ id:'4-20', t:'E', c:1, l:[L('c4-sec-pont','§ 4.6.5 Le pont diviseur avec R_E')],
+  tpl({ id:'4-20', t:'E', c:1, l:[L('c4-sec-pont','§ 4.6.5 Le pont diviseur avec <i>R</i><sub>E</sub>')],
     gen:function(R){
       var r1 = R.pick([33e3,39e3,47e3]), r2 = R.pick([4.7e3,6.8e3,10e3]), re = R.pick([1000,1200,1500]), rc = R.pick([1500,2200]), V = 12;
       var VB = V*r2/(r1+r2), IE = (VB-0.7)/re, VCE = V-IE*(rc+re), VB2 = V*r1/(r1+r2);
