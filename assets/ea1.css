@@ -186,3 +186,18 @@ details.resume .rs-go{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8em}
 .resume-sum p,.resume-sum li{font-size:.97em}
 .eqc{text-align:center}
 .qf{white-space:nowrap}
+
+/* Bouton Quiz mis en valeur : entrée « Quiz » du menu principal (a[data-nav-quiz]) et puce « Testez-vous / Test yourself »
+   des chapitres (.chip[data-testez]). Pastille orange et halo lumineux doux qui pulse lentement ; pas d'animation si
+   l'utilisateur demande moins de mouvement, ni à l'impression. Bloc autonome, mêmes valeurs que le site Semiconductor Devices. */
+.nav a[data-nav-quiz]{color:#fff;font-weight:600;background:linear-gradient(135deg,#F0952F,#D9771A);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 6px rgba(240,149,47,.45);animation:qz-halo 2.4s ease-in-out infinite;transition:transform .15s,background .15s}
+.nav a[data-nav-quiz]:hover,.nav a[data-nav-quiz]:focus-visible{color:#fff;background:linear-gradient(135deg,#F7A548,#E5821F);animation:none;transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 18px 3px rgba(247,165,72,.85)}
+.nav a[data-nav-quiz]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nav a[data-nav-quiz].on{animation:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 16px 3px rgba(247,165,72,.85),inset 0 -2.5px 0 #fff}
+.chip[data-testez]{color:#fff;border-color:#D9771A;background:linear-gradient(135deg,#F0952F,#D9771A);box-shadow:0 0 6px rgba(240,149,47,.45);animation:qz-halo-chip 2.4s ease-in-out infinite;transition:transform .15s,background .15s}
+.chip[data-testez]:hover,.chip[data-testez]:focus-visible{color:#fff;border-color:#E5821F;background:linear-gradient(135deg,#F7A548,#E5821F);animation:none;transform:translateY(-1px);box-shadow:0 0 18px 3px rgba(247,165,72,.85)}
+.chip[data-testez]:focus-visible{outline:2px solid #1F3A5F;outline-offset:2px}
+@keyframes qz-halo{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 6px rgba(240,149,47,.45)}50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 16px 3px rgba(247,165,72,.85)}}
+@keyframes qz-halo-chip{0%,100%{box-shadow:0 0 6px rgba(240,149,47,.45)}50%{box-shadow:0 0 16px 3px rgba(247,165,72,.85)}}
+@media (prefers-reduced-motion:reduce){.nav a[data-nav-quiz],.chip[data-testez]{animation:none;transition:none}.nav a[data-nav-quiz]:hover,.chip[data-testez]:hover{transform:none}}
+@media print{.nav a[data-nav-quiz],.chip[data-testez]{animation:none;box-shadow:none}}
