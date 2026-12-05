@@ -138,12 +138,29 @@
 (function(){
   var me=document.querySelector('script[src$="assets/site.js"]');
   var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-  if(!app||!me||!('serviceWorker' in navigator))return;
+  if(!me||!('serviceWorker' in navigator))return;
   var en=/\/en\/assets\/site\.js/.test(me.src), root=new URL(en?'../../':'../',me.src).href, base=en?root+'en/':root;
-  // au plus une fois par jour ; la date n'est notée qu'une fois le téléchargement terminé, donc un arrêt en cours reprend au lancement suivant
-  var key='ea1-warm:'+base, last=0;try{last=+localStorage.getItem(key)||0;}catch(e){}
-  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='warm-done'&&e.data.base===base){try{localStorage.setItem(key,String(Date.now()));}catch(x){}}});
-  if(Date.now()-last>864e5)navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({type:'warm',base:base});});
+  var fr=(document.documentElement.lang||'fr').indexOf('en')!==0;
+  // Tout le cours est enregistré dès l'installation (et repris au lancement de l'application s'il a été interrompu),
+  // puis vérifié au plus une fois par jour. La date n'est notée qu'à la fin, donc un arrêt en cours reprend au lancement suivant.
+  var key='ea1-warm:'+base, last=0, note=null, shown=false, pct=0;try{last=+localStorage.getItem(key)||0;}catch(e){}
+  function show(t){
+    if(!note){note=document.createElement('div');note.setAttribute('role','status');
+      note.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;max-width:92vw;padding:9px 14px;border-radius:8px;background:#0f3b45;color:#fff;font:600 13.5px "DejaVu Sans","Segoe UI",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25)';
+      document.body.appendChild(note);}
+    note.textContent=t;
+  }
+  navigator.serviceWorker.addEventListener('message',function(e){
+    var d=e.data||{};if(d.base!==base)return;
+    if(d.type==='warm-progress'&&shown)show((fr?'Enregistrement du cours pour l’utilisation hors ligne… ':'Saving the course for offline use… ')+(pct=Math.max(pct,Math.min(99,Math.round(100*d.done/Math.max(1,d.total)))))+' %');
+    if(d.type==='warm-done'){try{localStorage.setItem(key,String(Date.now()));}catch(x){}
+      if(shown){show(fr?'Cours enregistré : il s’ouvre maintenant sans connexion.':'Course saved: it now opens without a connection.');setTimeout(function(){if(note)note.remove();note=null;},5000);}}
+  });
+  function warm(){shown=!last;if(shown)show(fr?'Enregistrement du cours pour l’utilisation hors ligne…':'Saving the course for offline use…');
+    navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({type:'warm',base:base});});}
+  window.addEventListener('appinstalled',warm);
+  if(!app)return;
+  if(Date.now()-last>864e5)warm();
   // Sur Android, Chrome confie les PDF à son gestionnaire de téléchargements, qui ignore le cache de l'application :
   // on lit donc le PDF nous-mêmes (cache ou réseau) et on l'enregistre, il s'ouvre ensuite dans le lecteur PDF du téléphone.
   if(!/android/i.test(navigator.userAgent))return;

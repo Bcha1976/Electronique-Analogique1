@@ -123,22 +123,30 @@ function warm(base) {
     }).catch(function () {});
   }
   queue.forEach(function (u) { seen[u] = 1; });
+  var done = 0, lastTell = 0;
+  function tell(type) { // progression envoyée aux pages ouvertes
+    var now = Date.now();
+    if (type === 'warm-progress' && now - lastTell < 400) return;
+    lastTell = now;
+    self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(function (list) {
+      list.forEach(function (w) { w.postMessage({type: type, base: base, done: done, total: Object.keys(seen).length}); });
+    });
+  }
   warming[base] = caches.open(CACHE).then(function (c) {
-    return new Promise(function (done) {
+    return new Promise(function (finish) {
       function pump() {
-        while (active < 4 && queue.length) { active++; one(c, queue.shift()).then(function () { active--; pump(); }); }
-        if (!active && !queue.length) done();
+        while (active < 4 && queue.length) { active++; one(c, queue.shift()).then(function () { active--; done++; tell('warm-progress'); pump(); }); }
+        if (!active && !queue.length) finish();
       }
       pump();
     });
-  }).then(function () { delete warming[base]; });
+  }).then(function () { delete warming[base]; tell('warm-done'); });
   return warming[base];
 }
 self.addEventListener('message', function (e) {
   var d = e.data || {};
   if (d.type === 'warm' && typeof d.base === 'string' && d.base.indexOf(ROOT) === 0) {
-    var src = e.source;
-    e.waitUntil(warm(d.base).then(function () { if (src) src.postMessage({type: 'warm-done', base: d.base}); }));
+    e.waitUntil(warm(d.base));
   }
 });
 
