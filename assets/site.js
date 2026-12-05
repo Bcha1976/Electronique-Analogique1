@@ -118,7 +118,7 @@
   var me=document.currentScript||document.querySelector('script[src$="assets/site.js"]');
   if('serviceWorker' in navigator&&me&&location.protocol!=='file:'){
     var root=new URL('../'+(/\/en\/assets\/site\.js/.test(me.src)?'../':''),me.src).href;
-    window.addEventListener('load',function(){navigator.serviceWorker.register(root+'sw.js',{scope:root}).catch(function(){});});
+    window.addEventListener('load',function(){navigator.serviceWorker.register(root+'sw.js',{scope:root,updateViaCache:'none'}).then(function(r){r.update().catch(function(){});}).catch(function(){});});
   }
   var btn=document.getElementById('install-app'), hint=document.getElementById('install-hint'), ev=null;
   if(!btn)return;
