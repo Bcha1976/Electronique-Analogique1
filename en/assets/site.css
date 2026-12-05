@@ -219,6 +219,9 @@ details.ans>summary{color:var(--green)}details.hint>summary{color:var(--inkgrey)
 .btn:hover{background:#c0640f;transform:translateY(-1px)}
 .btn.alt{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(243,180,121,.85);color:#fff}
 .btn.alt:hover{background:rgba(255,255,255,.14)}
+button.btn{border:0;cursor:pointer}
+.btn[hidden],.install-hint[hidden]{display:none}
+.hero .install-hint{margin:10px 0 0;font-size:13.5px;color:#d2e2e5}
 .intro p{font-size:17.5px;margin:18px 0 12px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
 .facts div{background:var(--bgblue);border-radius:8px;padding:12px 14px;font-family:var(--sans)}

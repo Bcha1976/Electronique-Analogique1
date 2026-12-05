@@ -19,6 +19,10 @@ Site web d'un cours ouvert d'électronique analogique pour élèves ingénieurs 
 
 Le site est entièrement statique (HTML, CSS et un peu de JavaScript, sans bibliothèque externe). Il ne demande ni serveur, ni compte, ni connexion une fois téléchargé. Les visites sont comptées avec [GoatCounter](https://www.goatcounter.com), un service de statistiques respectueux de la vie privée, sans cookies ni données personnelles ; le site fonctionne entièrement sans lui.
 
+## Application installable (PWA)
+
+Le site s'installe comme une application (Android, ordinateur, iPhone/iPad par « Sur l'écran d'accueil ») depuis le bouton « Installer l'application » de l'accueil, en français (`manifest.webmanifest`) ou en anglais (`en/manifest.webmanifest`). Le service worker `sw.js` garde en cache les pages déjà ouvertes et les PDF dès leur première ouverture, pour une lecture hors ligne. En ligne, les pages et les PDF sont toujours repris du site d'abord, donc une mise à jour publiée sur GitHub apparaît sans rien faire. Augmenter `VERSION` dans `sw.js` seulement si l'on change sa stratégie ou sa liste de fichiers préchargés.
+
 ## Licence et attribution
 
 Le contenu pédagogique original de ce site (textes, explications, progression, figures, exercices et corrigés, explorateurs interactifs) est © 2026 Bassem CHAABANE, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Le texte officiel de la licence figure dans le fichier [LICENSE](LICENSE).
