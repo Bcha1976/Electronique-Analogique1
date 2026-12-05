@@ -140,7 +140,10 @@
   var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   if(!app||!me||!('serviceWorker' in navigator))return;
   var en=/\/en\/assets\/site\.js/.test(me.src), root=new URL(en?'../../':'../',me.src).href, base=en?root+'en/':root;
-  navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({type:'warm',base:base});});
+  // au plus une fois par jour ; la date n'est notée qu'une fois le téléchargement terminé, donc un arrêt en cours reprend au lancement suivant
+  var key='ea1-warm:'+base, last=0;try{last=+localStorage.getItem(key)||0;}catch(e){}
+  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='warm-done'&&e.data.base===base){try{localStorage.setItem(key,String(Date.now()));}catch(x){}}});
+  if(Date.now()-last>864e5)navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({type:'warm',base:base});});
   // Sur Android, Chrome confie les PDF à son gestionnaire de téléchargements, qui ignore le cache de l'application :
   // on lit donc le PDF nous-mêmes (cache ou réseau) et on l'enregistre, il s'ouvre ensuite dans le lecteur PDF du téléphone.
   if(!/android/i.test(navigator.userAgent))return;
@@ -152,7 +155,7 @@
     e.preventDefault();
     document.documentElement.style.cursor='progress';
     fetch(u.href).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
-      var l=document.createElement('a'),url=URL.createObjectURL(b);
+      var l=document.createElement('a'),url=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));
       l.href=url;l.download=decodeURIComponent(u.pathname.split('/').pop());document.body.appendChild(l);l.click();l.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},60000);
     }).catch(function(){location.href=u.href;}).then(function(){document.documentElement.style.cursor='';});

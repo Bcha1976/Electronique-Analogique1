@@ -12,8 +12,10 @@ var PRECACHE = [
   'assets/site.css', 'assets/ea1.css', 'assets/site.js', 'assets/favicon.svg',
   'en/assets/site.css', 'en/assets/ea1.css', 'en/assets/site.js', 'en/assets/favicon.svg',
   'assets/icons/icon-192.png', 'assets/icons/maskable-192.png', 'assets/icons/apple-touch-icon.png',
-  'img/couverture.png'
-];
+  'img/couverture.png',
+  'quiz.html', 'entrainement.html', 'evaluation.html', 'diapositives.html', 'assets/quiz.css', 'assets/eval.css', 'assets/eval.js', 'assets/sch.js',
+  'en/quiz.html', 'en/entrainement.html', 'en/evaluation.html', 'en/slides.html'
+].concat([0, 1, 2, 3, 4, 5].reduce(function (a, n) { return a.concat('assets/bank/ch' + n + '.js', 'en/assets/bank/ch' + n + '.js'); }, []));
 var ROOT = new URL('./', self.location).href;
 
 self.addEventListener('install', function (e) {
@@ -134,6 +136,9 @@ function warm(base) {
 }
 self.addEventListener('message', function (e) {
   var d = e.data || {};
-  if (d.type === 'warm' && typeof d.base === 'string' && d.base.indexOf(ROOT) === 0) e.waitUntil(warm(d.base));
+  if (d.type === 'warm' && typeof d.base === 'string' && d.base.indexOf(ROOT) === 0) {
+    var src = e.source;
+    e.waitUntil(warm(d.base).then(function () { if (src) src.postMessage({type: 'warm-done', base: d.base}); }));
+  }
 });
 
