@@ -201,3 +201,8 @@ details.resume .rs-go{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8em}
 @keyframes qz-halo-chip{0%,100%{box-shadow:0 0 6px rgba(240,149,47,.45)}50%{box-shadow:0 0 16px 3px rgba(247,165,72,.85)}}
 @media (prefers-reduced-motion:reduce){.nav a[data-nav-quiz],.chip[data-testez]{animation:none;transition:none}.nav a[data-nav-quiz]:hover,.chip[data-testez]:hover{transform:none}}
 @media print{.nav a[data-nav-quiz],.chip[data-testez]{animation:none;box-shadow:none}}
+
+/* Phone: the 7 menu items wrap onto two centred rows instead of running off the screen */
+@media (max-width:560px){.nav{flex-wrap:wrap;justify-content:center;row-gap:4px;overflow:visible}}
+/* Laptop: slightly tighter menu so the chapter line beside it keeps its room */
+@media (min-width:1181px) and (max-width:1400px){.nav a{padding:8px 9px;font-size:14px}}
