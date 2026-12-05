@@ -27,7 +27,16 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k.indexOf('ea1-') === 0 && k !== CACHE; })
       .map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+  }).then(function () { return self.clients.claim(); })
+    .then(function () { return self.clients.matchAll({type: 'window'}); })
+    .then(function (list) { // la page d'arrivée, ouverte avant le service worker, est gardée elle aussi
+      return caches.open(CACHE).then(function (c) {
+        return Promise.all(list.map(function (w) {
+          var u = w.url.split('#')[0];
+          return u.indexOf(ROOT) === 0 ? c.match(u).then(function (hit) { return hit || c.add(u); }).catch(function () {}) : null;
+        }));
+      });
+    }));
 });
 
 function put(req, res) {
