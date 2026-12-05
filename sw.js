@@ -12,7 +12,9 @@ var PRECACHE = [
   'manifest.webmanifest', 'en/manifest.webmanifest',
   'assets/site.css', 'assets/ea1.css', 'assets/site.js', 'assets/favicon.svg',
   'en/assets/site.css', 'en/assets/ea1.css', 'en/assets/site.js', 'en/assets/favicon.svg',
-  'assets/icons/icon-192.png', 'assets/icons/maskable-192.png', 'assets/icons/apple-touch-icon.png',
+  'assets/icons/icon-192.png', 'assets/icons/maskable-192.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-512.png', 'assets/icons/maskable-512.png',
+  // anciennes adresses et quiz-chN : petites pages de redirection, gardées pour que les anciens liens marchent hors ligne
+  'annA/index.html', 'annB/index.html', 'annC/index.html', 'bibliographie/index.html', 'ch0/index.html', 'ch1/index.html', 'ch2/index.html', 'ch3/index.html', 'ch4/index.html', 'ch5/index.html', 'corriges/ch1/index.html', 'corriges/ch2/index.html', 'corriges/ch3/index.html', 'corriges/ch4/index.html', 'corriges/ch5/index.html', 'corriges/index.html', 'interactif/index.html', 'quiz-ch0.html', 'quiz-ch1.html', 'quiz-ch2.html', 'quiz-ch3.html', 'quiz-ch4.html', 'quiz-ch5.html', 'td/ch1/index.html', 'td/ch2/index.html', 'td/ch3/index.html', 'td/ch4/index.html', 'td/ch5/index.html', 'td/index.html', 'telechargements/index.html',
   'img/couverture.png',
   'quiz.html', 'entrainement.html', 'evaluation.html', 'diapositives.html', 'assets/quiz.css', 'assets/eval.css', 'assets/eval.js', 'assets/sch.js',
   'en/quiz.html', 'en/entrainement.html', 'en/evaluation.html', 'en/slides.html'
