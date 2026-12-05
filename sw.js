@@ -1,8 +1,10 @@
 /* Électronique Analogique 1 : service worker (application installable, lecture hors ligne).
    Pages HTML et PDF : réseau d'abord, copie en cache en secours (un PDF est gardé dès sa première ouverture).
    CSS, JS, images, polices : copie en cache servie tout de suite, mise à jour en arrière-plan.
+   Dans l'application installée, site.js demande « warm » : tout le cours de la langue (pages, quiz,
+   interactifs, figures, PDF, diapositives) est téléchargé une fois, pour un usage entièrement hors ligne.
    Après un changement de cette stratégie ou de la liste PRECACHE, augmenter VERSION. */
-var VERSION = 'ea1-v1';
+var VERSION = 'ea1-v2';
 var CACHE = VERSION;
 var PRECACHE = [
   './', 'index.html', 'en/index.html',
@@ -48,8 +50,9 @@ function put(req, res) {
 }
 
 function networkFirst(req, fallbackHome) {
-  return fetch(req).then(function (res) { return put(req, res); }).catch(function () {
-    return caches.match(req).then(function (hit) {
+  var key = fallbackHome ? req.url.split('?')[0].split('#')[0] : req; // une page statique : la même copie pour ?ch=0, ?ch=1…
+  return fetch(req).then(function (res) { return put(key, res); }).catch(function () {
+    return caches.match(key).then(function (hit) {
       if (hit) return hit;
       return caches.match(req, {ignoreSearch: true}).then(function (hit2) {
         if (hit2 || !fallbackHome) return hit2 || Response.error();
@@ -82,3 +85,55 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(staleWhileRevalidate(e, req));
   }
 });
+
+/* Préchargement complet d'une langue : on part de son accueil et on suit les liens du site.
+   Seuls les fichiers absents du cache sont téléchargés, donc une relance ne coûte presque rien. */
+var warming = {};
+function warm(base) {
+  if (warming[base]) return warming[base];
+  var seen = {}, queue = [base + 'index.html'], active = 0;
+  function want(u) {
+    if (u.indexOf(ROOT) !== 0 || /\.zip$/i.test(u) || seen[u]) return false;
+    var html = /(\.html?|\/)$/i.test(u.split('?')[0]);
+    if (html && u.indexOf(base) !== 0) return false;                       // pages : la langue choisie seulement
+    if (html && base === ROOT && u.indexOf(ROOT + 'en/') === 0) return false;
+    if (/\/google[0-9a-f]+\.html$/.test(u)) return false;
+    return true;
+  }
+  function links(u, text) {
+    var re = /(?:href|src)\s*=\s*"([^"#]+)/g, m, out = [];
+    while ((m = re.exec(text))) {
+      if (/^(mailto:|tel:|javascript:|data:)/i.test(m[1])) continue;
+      try { var l = new URL(m[1].replace(/&amp;/g, '&'), u); if (/(\.html?|\/)$/i.test(l.pathname)) l.search = ''; out.push(l.href); } catch (e) {}
+    }
+    return out;
+  }
+  function one(c, u) {
+    return c.match(u).then(function (hit) {
+      if (hit) return hit;
+      return fetch(u, {credentials: 'same-origin'}).then(function (res) {
+        if (res.ok && res.type === 'basic') { return c.put(u, res.clone()).then(function () { return res; }); }
+        return null;
+      });
+    }).then(function (res) {
+      if (!res || !/text\/html/.test(res.headers.get('content-type') || '')) return;
+      return res.text().then(function (t) { links(u, t).forEach(function (l) { if (want(l)) { seen[l] = 1; queue.push(l); } }); });
+    }).catch(function () {});
+  }
+  queue.forEach(function (u) { seen[u] = 1; });
+  warming[base] = caches.open(CACHE).then(function (c) {
+    return new Promise(function (done) {
+      function pump() {
+        while (active < 4 && queue.length) { active++; one(c, queue.shift()).then(function () { active--; pump(); }); }
+        if (!active && !queue.length) done();
+      }
+      pump();
+    });
+  }).then(function () { delete warming[base]; });
+  return warming[base];
+}
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  if (d.type === 'warm' && typeof d.base === 'string' && d.base.indexOf(ROOT) === 0) e.waitUntil(warm(d.base));
+});
+

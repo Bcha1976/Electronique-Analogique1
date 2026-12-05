@@ -21,7 +21,7 @@ Le site est entièrement statique (HTML, CSS et un peu de JavaScript, sans bibli
 
 ## Application installable (PWA)
 
-Le site s'installe comme une application (Android, ordinateur, iPhone/iPad par « Sur l'écran d'accueil ») depuis le bouton « Installer l'application » de l'accueil, en français (`manifest.webmanifest`) ou en anglais (`en/manifest.webmanifest`). Le service worker `sw.js` garde en cache les pages déjà ouvertes et les PDF dès leur première ouverture, pour une lecture hors ligne. En ligne, les pages et les PDF sont toujours repris du site d'abord, donc une mise à jour publiée sur GitHub apparaît sans rien faire. Augmenter `VERSION` dans `sw.js` seulement si l'on change sa stratégie ou sa liste de fichiers préchargés.
+Le site s'installe comme une application (Android, ordinateur, iPhone/iPad par « Sur l'écran d'accueil ») depuis le bouton « Installer l'application » de l'accueil, en français (`manifest.webmanifest`) ou en anglais (`en/manifest.webmanifest`). Le service worker `sw.js` garde en cache les pages déjà ouvertes. Dans l'application installée, tout le cours de la langue choisie (pages, quiz, interactifs, figures, PDF et diapositives, environ 30 Mo) est téléchargé une fois au premier lancement, pour un usage entièrement hors ligne ; sur Android, les PDF sont alors enregistrés depuis cette copie et s'ouvrent dans le lecteur PDF du téléphone. En ligne, les pages et les PDF sont toujours repris du site d'abord, donc une mise à jour publiée sur GitHub apparaît sans rien faire. Augmenter `VERSION` dans `sw.js` seulement si l'on change sa stratégie : cela vide le cache et fait tout retélécharger.
 
 ## Licence et attribution
 

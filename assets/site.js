@@ -133,3 +133,28 @@
     else if(hint)hint.hidden=!hint.hidden;
   });
 })();
+
+// Application installée : tout le cours de la langue est gardé hors ligne, et les PDF s'ouvrent aussi hors ligne sur Android.
+(function(){
+  var me=document.querySelector('script[src$="assets/site.js"]');
+  var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(!app||!me||!('serviceWorker' in navigator))return;
+  var en=/\/en\/assets\/site\.js/.test(me.src), root=new URL(en?'../../':'../',me.src).href, base=en?root+'en/':root;
+  navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({type:'warm',base:base});});
+  // Sur Android, Chrome confie les PDF à son gestionnaire de téléchargements, qui ignore le cache de l'application :
+  // on lit donc le PDF nous-mêmes (cache ou réseau) et on l'enregistre, il s'ouvre ensuite dans le lecteur PDF du téléphone.
+  if(!/android/i.test(navigator.userAgent))return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey)return;
+    var u=new URL(a.getAttribute('href'),location.href);
+    if(u.origin!==location.origin||!/\.pdf$/i.test(u.pathname))return;
+    e.preventDefault();
+    document.documentElement.style.cursor='progress';
+    fetch(u.href).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+      var l=document.createElement('a'),url=URL.createObjectURL(b);
+      l.href=url;l.download=decodeURIComponent(u.pathname.split('/').pop());document.body.appendChild(l);l.click();l.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},60000);
+    }).catch(function(){location.href=u.href;}).then(function(){document.documentElement.style.cursor='';});
+  });
+})();
