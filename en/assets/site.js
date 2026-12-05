@@ -112,3 +112,24 @@
   }
   if(document.readyState==='complete')start();else window.addEventListener('load',start);
 })();
+
+// Application installable : enregistre le service worker (racine du site) et gère le bouton « Installer l'application » de l'accueil.
+(function(){
+  var me=document.currentScript||document.querySelector('script[src$="assets/site.js"]');
+  if('serviceWorker' in navigator&&me&&location.protocol!=='file:'){
+    var root=new URL('../'+(/\/en\/assets\/site\.js/.test(me.src)?'../':''),me.src).href;
+    window.addEventListener('load',function(){navigator.serviceWorker.register(root+'sw.js',{scope:root}).catch(function(){});});
+  }
+  var btn=document.getElementById('install-app'), hint=document.getElementById('install-hint'), ev=null;
+  if(!btn)return;
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(standalone)return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;btn.hidden=false;});
+  window.addEventListener('appinstalled',function(){ev=null;btn.hidden=true;if(hint)hint.hidden=true;});
+  if(ios&&hint)btn.hidden=false;
+  btn.addEventListener('click',function(){
+    if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;btn.hidden=true;});}
+    else if(hint)hint.hidden=!hint.hidden;
+  });
+})();
