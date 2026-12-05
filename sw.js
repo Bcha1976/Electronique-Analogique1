@@ -1,6 +1,7 @@
 /* Électronique Analogique 1 : service worker (application installable, lecture hors ligne).
    Pages HTML et PDF : réseau d'abord, copie en cache en secours (un PDF est gardé dès sa première ouverture).
-   CSS, JS, images, polices : copie en cache servie tout de suite, mise à jour en arrière-plan.
+   CSS, JS : réseau d'abord aussi. Images, polices : copie en cache servie tout de suite, mise à jour en arrière-plan.
+   Chaque requête au site revalide le cache HTTP (cache: 'no-cache'), car GitHub Pages le garde 10 min après une mise à jour.
    Dans l'application installée, site.js demande « warm » : tout le cours de la langue (pages, quiz,
    interactifs, figures, PDF, diapositives) est téléchargé une fois, pour un usage entièrement hors ligne.
    Après un changement de cette stratégie ou de la liste PRECACHE, augmenter VERSION. */
@@ -53,7 +54,7 @@ function put(req, res) {
 
 function networkFirst(req, fallbackHome) {
   var key = fallbackHome ? req.url.split('?')[0].split('#')[0] : req; // une page statique : la même copie pour ?ch=0, ?ch=1…
-  return fetch(req).then(function (res) { return put(key, res); }).catch(function () {
+  return fetch(req, {cache: 'no-cache'}).then(function (res) { return put(key, res); }).catch(function () {
     return caches.match(key).then(function (hit) {
       if (hit) return hit;
       return caches.match(req, {ignoreSearch: true}).then(function (hit2) {
@@ -67,7 +68,7 @@ function networkFirst(req, fallbackHome) {
 
 function staleWhileRevalidate(e, req) {
   return caches.match(req).then(function (hit) {
-    var net = fetch(req).then(function (res) { return put(req, res); });
+    var net = fetch(req, {cache: 'no-cache'}).then(function (res) { return put(req, res); });
     if (hit) { e.waitUntil(net.catch(function () {})); return hit; }
     return net;
   });
@@ -83,6 +84,8 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(networkFirst(req, false));
   } else if (req.mode === 'navigate' || /\.html?$/.test(path) || path.slice(-1) === '/') {
     e.respondWith(networkFirst(req, true));
+  } else if (/\.(js|css|webmanifest)$/.test(path)) {
+    e.respondWith(networkFirst(req, false));                       // code et styles : toujours la version publiée
   } else {
     e.respondWith(staleWhileRevalidate(e, req));
   }
@@ -113,7 +116,7 @@ function warm(base) {
   function one(c, u) {
     return c.match(u).then(function (hit) {
       if (hit) return hit;
-      return fetch(u, {credentials: 'same-origin'}).then(function (res) {
+      return fetch(u, {credentials: 'same-origin', cache: 'no-cache'}).then(function (res) {
         if (res.ok && res.type === 'basic') { return c.put(u, res.clone()).then(function () { return res; }); }
         return null;
       });
