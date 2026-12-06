@@ -121,7 +121,11 @@
     if(/^H[1-6]$/.test(start.tagName)){
       out.appendChild(start.cloneNode(true));
       var n=start.nextElementSibling, len=0, k=0;
-      while(n&&k<4&&len<700&&!/^(H[1-6]|SECTION)$/.test(n.tagName)){
+      while(n&&k<4&&len<700&&!/^H[1-6]$/.test(n.tagName)){
+        if(n.tagName==='SECTION'){ // a sub-section: its title and first lines, only if nothing came before
+          if(k===0){var sh=n.querySelector('h2,h3,h4,h5'),sp=sh&&sh.nextElementSibling; if(sh){out.appendChild(sh.cloneNode(true));k++;}
+            while(sp&&!/^(H[1-6]|SECTION)$/.test(sp.tagName)&&k<3){if(sp.textContent.trim()){out.appendChild(sp.cloneNode(true));k++;} sp=sp.nextElementSibling;}}
+          break;}
         if(n.textContent.trim()||n.querySelector('img')){out.appendChild(n.cloneNode(true));len+=n.textContent.length;k++;}
         n=n.nextElementSibling;}
       if(n){var m=d.createElement('p');m.className='rp-more';m.textContent=T.more;out.appendChild(m);}

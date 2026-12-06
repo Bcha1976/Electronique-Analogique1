@@ -34,3 +34,4 @@
 .rp-b mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rp-b .paper{max-width:100%}
 .rp-b .zbtn{display:none}
+.rp-b .num{color:var(--accent);margin-right:.55em}
