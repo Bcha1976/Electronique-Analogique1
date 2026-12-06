@@ -1,0 +1,37 @@
+/* Électronique Analogique 1 : réglages propres à ce site, autour de menu3d.css (fichier commun avec le site
+   Semiconductor Devices Physics : menu, fenêtres de renvoi, fin de chapitre, pages Résumé, Diapositives, Téléchargements). */
+
+/* en-tête : c'est tout l'en-tête (.hd) qui reste collé en haut, plus seulement la barre sombre */
+.hd .top{position:static;height:auto}
+@media (min-width:761px){
+  /* le lieu courant reste sur la même ligne que le titre : une seule rangée sombre */
+  .hd .top{flex-wrap:nowrap;padding-top:0;min-height:60px}
+  .hd .crumb{order:0;flex:1 1 auto;margin:0 0 0 4px;padding:0 0 0 16px;border-left:1px solid rgba(255,255,255,.22);border-top:0;font-size:13.5px}
+  .hd .top .lang{margin-left:auto}
+}
+@media (max-width:1180px) and (min-width:761px){.hd .brand-k{display:none}.hd .top .brand{height:auto}}
+@media (max-width:980px) and (min-width:761px){.hd .top .menu{margin-left:0}}
+@media (max-width:760px){
+  .hd .top{padding:8px 14px;flex-wrap:nowrap;gap:10px}
+  .hd .top .brand{flex:1 1 0;min-width:0}
+  .hd .top .brand-txt{min-width:0}
+  .hd .top .brand-t{white-space:normal;line-height:1.2}
+  .hd .top .menu{margin-left:auto}
+  html{scroll-padding-top:150px}
+}
+
+/* Résumé : les intertitres du livret (La question., L'essentiel., …) */
+.sum-sec .rs-k{color:var(--navy);font-family:var(--sans)}
+.sum-sec ol,.sum-sec ul{margin:.4em 0 .6em}
+.sum-sec .eqc{text-align:center;font-family:var(--sans);font-weight:600;color:var(--navy)}
+.sum-how{background:var(--bgorange);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 20px;border-radius:0 8px 8px 0}
+
+/* Téléchargements : l'aide iPhone sous le bouton d'installation */
+.install-box .install-hint{flex:1 1 100%;margin:0;font-size:13.5px}
+.install-box .install-hint[hidden]{display:none}
+
+/* aperçu d'un renvoi : les équations MathJax gardent leur numéro, et défilent si elles sont larges */
+.rp-b mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rp-b .paper{max-width:100%}
+.rp-b .zbtn{display:none}
+.rp-b .num{color:var(--accent);margin-right:.55em}

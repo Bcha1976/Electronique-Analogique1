@@ -143,7 +143,7 @@
   var fr=(document.documentElement.lang||'fr').indexOf('en')!==0;
   // Tout le cours est enregistré dès l'installation (et repris au lancement de l'application s'il a été interrompu),
   // puis vérifié au plus une fois par jour. La date n'est notée qu'à la fin, donc un arrêt en cours reprend au lancement suivant.
-  var key='ea1-warm:'+base, last=0, note=null, shown=false, pct=0;try{last=+localStorage.getItem(key)||0;}catch(e){}
+  var key='ea1-warm3:'+base, last=0, note=null, shown=false, pct=0;try{last=+localStorage.getItem(key)||0;}catch(e){}
   function show(t){
     if(!note){note=document.createElement('div');note.setAttribute('role','status');
       note.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;max-width:92vw;padding:9px 14px;border-radius:8px;background:#0f3b45;color:#fff;font:600 13.5px "DejaVu Sans","Segoe UI",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25)';

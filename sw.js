@@ -5,7 +5,7 @@
    Dans l'application installée, site.js demande « warm » : tout le cours de la langue (pages, quiz,
    interactifs, figures, PDF, diapositives) est téléchargé une fois, pour un usage entièrement hors ligne.
    Après un changement de cette stratégie ou de la liste PRECACHE, augmenter VERSION. */
-var VERSION = 'ea1-v2';
+var VERSION = 'ea1-v3';
 var CACHE = VERSION;
 var PRECACHE = [
   './', 'index.html', 'en/index.html',
@@ -17,7 +17,12 @@ var PRECACHE = [
   'annA/index.html', 'annB/index.html', 'annC/index.html', 'bibliographie/index.html', 'ch0/index.html', 'ch1/index.html', 'ch2/index.html', 'ch3/index.html', 'ch4/index.html', 'ch5/index.html', 'corriges/ch1/index.html', 'corriges/ch2/index.html', 'corriges/ch3/index.html', 'corriges/ch4/index.html', 'corriges/ch5/index.html', 'corriges/index.html', 'interactif/index.html', 'quiz-ch0.html', 'quiz-ch1.html', 'quiz-ch2.html', 'quiz-ch3.html', 'quiz-ch4.html', 'quiz-ch5.html', 'td/ch1/index.html', 'td/ch2/index.html', 'td/ch3/index.html', 'td/ch4/index.html', 'td/ch5/index.html', 'td/index.html', 'telechargements/index.html',
   'img/couverture.png',
   'quiz.html', 'entrainement.html', 'evaluation.html', 'diapositives.html', 'assets/quiz.css', 'assets/eval.css', 'assets/eval.js', 'assets/sch.js',
-  'en/quiz.html', 'en/entrainement.html', 'en/evaluation.html', 'en/slides.html'
+  'en/quiz.html', 'en/entrainement.html', 'en/evaluation.html', 'en/slides.html',
+  // menu et pages de la refonte (Cours, Résumé, Téléchargements) : présents hors ligne dès l'installation.
+  // Les PDF ne sont plus liés depuis les chapitres : la page Téléchargements, dans le menu de chaque page, les relie tous,
+  // et la page Diapositives annonce PDF.js (lien prefetch) : le préchargement « warm » les trouve ainsi.
+  'sommaire.html', 'resume.html', 'telechargements.html', 'en/sommaire.html', 'en/summary.html', 'en/downloads.html',
+  'assets/menu3d.css', 'assets/menu3d.js', 'assets/redesign.css', 'assets/decks.js'
 ].concat([0, 1, 2, 3, 4, 5].reduce(function (a, n) { return a.concat('assets/bank/ch' + n + '.js', 'en/assets/bank/ch' + n + '.js'); }, []));
 var ROOT = new URL('./', self.location).href;
 
@@ -86,7 +91,7 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(networkFirst(req, false));
   } else if (req.mode === 'navigate' || /\.html?$/.test(path) || path.slice(-1) === '/') {
     e.respondWith(networkFirst(req, true));
-  } else if (/\.(js|css|webmanifest)$/.test(path)) {
+  } else if (/\.(m?js|css|webmanifest)$/.test(path)) {
     e.respondWith(networkFirst(req, false));                       // code et styles : toujours la version publiée
   } else {
     e.respondWith(staleWhileRevalidate(e, req));
