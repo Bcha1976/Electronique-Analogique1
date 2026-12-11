@@ -45,6 +45,52 @@
     '.ixe table.ixe-t th{font-size:11.5px;color:#6B6B6B;font-weight:700}',
     '.ixe .ixe-tw{overflow-x:auto;padding:4px 10px 8px}',
     '.ixe svg text{font-family:"DejaVu Sans","Segoe UI",system-ui,sans-serif}',
+    /* scène : tout l'interactif sur un écran (projecteur, téléphone en paysage), plein écran */
+    '.ixe-stage{display:grid;gap:8px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" "main side" "eq eq" "ctl ctl";height:clamp(440px,calc(100vh - 150px),760px);background:#fff}',
+    '.ixe-stage>.ixe-top{grid-area:top;margin:0}',
+    '.ixe-stage>.ixe-main{grid-area:main;min-height:0}',
+    '.ixe-stage>.ixe-side{grid-area:side;min-height:0;display:flex;flex-direction:column;gap:8px}',
+    '.ixe-stage>.ixe-side>.ixe-panel{flex:1 1 0;min-height:0}',
+    '.ixe-stage .ixe-panel{overflow:hidden}',
+    '.ixe-stage .ixe-area{flex:1 1 auto;min-height:0;position:relative}',
+    '.ixe-stage .ixe-area>svg{position:absolute;inset:0;width:100%;height:100%;display:block}',
+    '.ixe-stage>.ixe-eq{grid-area:eq}',
+    '.ixe-stage>.ixe-ctl{grid-area:ctl;margin:0;border:1px solid #dde3ea;border-radius:6px}',
+    '.ixe-eq{font-size:15px;line-height:1.5;padding:5px 10px;background:#f6f8fb;border:1px solid #dde3ea;border-radius:6px;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums}',
+    '.ixe-eq s{color:#A33A3A;text-decoration-thickness:2px}',
+    '.ixe-up{color:#2E7D4F;font-size:.8em}.ixe-dn{color:#A33A3A;font-size:.8em}',
+    '.ixe-sp{flex:1 1 auto}',
+    '.ixe-phb{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}',
+    '.ixe-badge{margin-left:auto;font-weight:700;letter-spacing:.04em;font-size:1.15em}',
+    '.ixe-badge small{font-weight:600;letter-spacing:0;font-size:.8em;margin-left:6px}',
+    '.ixe-tag.ixe-nc{text-transform:none;font-size:13px}',
+    '.ixe-phb>.ixe-b{margin-left:auto;padding:2px 8px;font-size:12px}',
+    /* image mémo : surgit au centre quand l'état change, puis se range dans un coin (cliquer la rappelle) */
+    '.ixe-pop{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid currentColor;border-radius:10px;box-shadow:0 4px 16px rgba(20,40,70,.22);padding:6px 10px;right:calc(var(--r,14px) + 6px);top:calc(var(--t,24px) + 6px);transform-origin:top right;transition:padding .3s,gap .3s;cursor:pointer;pointer-events:auto;max-width:60%}',
+    '.ixe-pop svg{width:clamp(30px,5.5vh,52px);height:auto;flex:none}',
+    '.ixe-pop .t{font-weight:800;font-size:clamp(13px,2vh,18px);line-height:1.15}',
+    '.ixe-pop .s{font-weight:600;font-size:clamp(12px,1.7vh,15px);color:#1d2430;margin-top:1px}',
+    '.ixe-pop .m{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#6B6B6B;margin-top:2px}',
+    '.ixe-pop.mini{padding:3px 4px;gap:0;box-shadow:0 2px 6px rgba(20,40,70,.15)}',
+    '.ixe-pop.mini svg{width:clamp(22px,4vh,36px)}',
+    '.ixe-pop.mini>div{display:none}',
+    '.ixe-pop.in{animation:ixe-pop .45s cubic-bezier(.3,1.5,.5,1)}',
+    '@keyframes ixe-pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}',
+    '@media (prefers-reduced-motion:reduce){.ixe-pop,.ixe-pop.in{transition:none;animation:none}}',
+    '.ixe button.ixe-fs{border-color:#1F3A5F;font-weight:700}',
+    '.ixe-hint{display:none}',
+    '.ixe button.ixe-swap{display:none}',
+    /* plein écran (API ou repli sur iPhone : la scène couvre la page) */
+    '.ixe-full{position:fixed;inset:0;z-index:9999;background:#fff;padding:8px;height:100vh;height:100dvh;margin:0}',
+    '.ixe-full:fullscreen{padding:8px}',
+    '.ixe-full.ixe-stage{height:100vh;height:100dvh;font-size:16px}',
+    '.ixe-full .ixe-eq{font-size:clamp(14px,1.9vh,22px)}',
+    '.ixe-full .ixe-sl{font-size:clamp(13px,1.8vh,20px)}',
+    'body.ixe-lock{overflow:hidden}',
+    /* téléphone en portrait : on empile, et on invite à tourner le téléphone */
+    '@media (max-width:640px) and (orientation:portrait){.ixe-stage{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"top" "main" "side" "eq" "ctl"}.ixe-stage>.ixe-main{height:72vw}.ixe-stage>.ixe-side>.ixe-panel{flex:none;height:60vw}.ixe-full.ixe-stage{overflow:auto}.ixe-hint{display:block;font-size:12.5px;color:#6B6B6B}.ixe-eq{white-space:normal}}',
+    /* téléphone en paysage : écran bas, on serre */
+    '@media (max-height:500px) and (orientation:landscape){.ixe-full.ixe-stage{padding:4px;gap:4px}.ixe-full .ixe-ph{padding:3px 8px 0;font-size:11px}.ixe-full .ixe-strip{padding:3px 8px}.ixe-full .ixe-eq{padding:2px 8px}.ixe-full button.ixe-b{padding:3px 7px}.ixe-full .ixe-side>.ixe-panel.ixe-opt{display:none}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-opt{display:flex}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-alt{display:none}.ixe-full button.ixe-swap{display:inline-block}.ixe-full .ixe-long,.ixe-full .ixe-top>.ixe-tag{display:none}.ixe-full .ixe-eq{font-size:13px}}',
     '@media (max-width:520px){.ixe-strip{padding:6px 7px}.ixe-sl{flex-basis:100%}.ixe button.ixe-b{padding:5px 8px;font-size:12px}.ixe-v{flex-basis:45%}}'
   ].join('\n');
   function css() {
@@ -67,10 +113,12 @@
     return e;
   }
   /* nombres à la française */
+  var EN = (document.documentElement.lang || 'fr').indexOf('en') === 0;
   function num(x, d) {
     if (!isFinite(x)) return '∞';
     var s = (d == null ? x.toString() : x.toFixed(d));
-    s = s.replace('-', '−').replace('.', ',');
+    s = s.replace('-', '−');
+    if (!EN) s = s.replace('.', ',');
     return s;
   }
   function dec(step) { for (var d = 0; d < 7; d++) { var a = step * Math.pow(10, d); if (Math.abs(a - Math.round(a)) < 1e-6 * Math.max(1, a)) return d; } return 6; }
@@ -131,19 +179,21 @@
       (o.yt || []).forEach(function (v) { if (v < o.y[0] || v > o.y[1]) return; sv('line', { x1: L, x2: R, y1: ax.Y(v), y2: ax.Y(v) }, grid); });
       sv('rect', { x: L, y: T, width: R - L, height: B - T, fill: 'none', stroke: '#b9c4d2' }, g);
       if (o.y[0] < 0 && o.y[1] > 0) sv('line', { x1: L, x2: R, y1: ax.Y(0), y2: ax.Y(0), stroke: '#9aa7b8', 'stroke-width': 1 }, g);
-      var tk = sv('g', { 'font-size': 11, fill: C.grey }, g);
+      var fs = o.fs || 11, tk = sv('g', { 'font-size': fs, fill: C.grey }, g);
       (o.xt || []).forEach(function (v) {
         if (v < Math.min(o.x[0], o.x[1]) || v > Math.max(o.x[0], o.x[1])) return;
-        var t = sv('text', { x: ax.X(v), y: B + 14, 'text-anchor': 'middle' }, tk); t.textContent = o.xf ? o.xf(v) : num(v);
+        var t = sv('text', { x: ax.X(v), y: B + fs * 1.3, 'text-anchor': 'middle' }, tk); t.textContent = o.xf ? o.xf(v) : num(v);
       });
       (o.yt || []).forEach(function (v) {
         if (v < o.y[0] || v > o.y[1]) return;
-        var t = sv('text', { x: L - 5, y: ax.Y(v) + 4, 'text-anchor': 'end' }, tk); t.textContent = o.yf ? o.yf(v) : num(v);
+        var t = sv('text', { x: L - 5, y: ax.Y(v) + fs * 0.36, 'text-anchor': 'end' }, tk); t.textContent = o.yf ? o.yf(v) : num(v);
       });
-      if (o.xl) svgText(g, R, B + 30, o.xl, { 'text-anchor': 'end', 'font-size': 12, fill: C.ink });
-      if (o.yl) svgText(g, L + 4, T + 12, o.yl, { 'font-size': 12, fill: C.ink, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 });
       ax.c = sv('g', { 'clip-path': 'url(#' + ax.cid + ')' }, g);
       ax.top = sv('g', {}, g);
+      // titres d'axes au-dessus des courbes (jamais masqués par un tracé)
+      if (o.xl) svgText(ax.top, R, B + fs * 2.7, o.xl, { 'text-anchor': 'end', 'font-size': fs + 1, fill: C.ink });
+      if (o.yl && o.ylOut) svgText(ax.top, L - fs * 0.3, T - fs * 0.55, o.yl, { 'font-size': fs + 1, fill: C.ink });
+      else if (o.yl) svgText(ax.top, L + 4, T + fs + 1, o.yl, { 'font-size': fs + 1, fill: C.ink, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 });
     };
     ax.cid = 'ixe-clip-' + Math.random().toString(36).slice(2);
     var cp = sv('clipPath', { id: ax.cid }, sv('defs', {}, svg));
@@ -286,6 +336,52 @@
     }
     return (a + b) / 2;
   }
+
+  /* Plein écran : bouton ⛶. API Fullscreen quand elle existe (PC, Android, iPad) ; sinon (iPhone) la scène
+     couvre toute la page. onChange() est appelé après chaque bascule pour redessiner à la nouvelle taille. */
+  function fullscreen(box, parent, onChange) {
+    var T = EN ? ['⛶<span class="ixe-long"> Full screen</span>', '✕<span class="ixe-long"> Exit full screen</span>'] : ['⛶<span class="ixe-long"> Plein écran</span>', '✕<span class="ixe-long"> Quitter le plein écran</span>'];
+    var b = el('button', { type: 'button', cls: 'ixe-b ixe-fs', title: EN ? 'Full screen' : 'Plein écran' }, parent, T[0]);
+    var fake = false;
+    function api() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function sync() {
+      var on = api() === box || fake;
+      box.classList.toggle('ixe-full', on);
+      document.body.classList.toggle('ixe-lock', on);
+      b.innerHTML = on ? T[1] : T[0];
+      setTimeout(onChange, 60);
+    }
+    b.addEventListener('click', function () {
+      if (api() === box) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      if (fake) { fake = false; sync(); return; }
+      var req = box.requestFullscreen || box.webkitRequestFullscreen;
+      if (req) {
+        var r = req.call(box);
+        if (r && r.catch) r.catch(function () { fake = true; sync(); });
+      } else { fake = true; sync(); }
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    document.addEventListener('keydown', function (e) { if (fake && e.key === 'Escape') { fake = false; sync(); } });
+    return b;
+  }
+  /* Taille d'une zone de tracé : la figure SVG prend exactement la place de la zone (pas de changement d'échelle des axes). */
+  function area(panel) { return el('div', { cls: 'ixe-area' }, panel); }
+  function sizeOf(a) { return { W: Math.max(200, Math.round(a.clientWidth)), H: Math.max(120, Math.round(a.clientHeight)) }; }
+  /* Suivi de la taille : fn() quand la scène change vraiment de taille (fenêtre, plein écran, rotation). */
+  function watch(box, fn) {
+    var w = 0, h = 0, t = 0;
+    function chk() { var W = box.clientWidth, H = box.clientHeight; if (Math.abs(W - w) > 2 || Math.abs(H - h) > 2) { w = W; h = H; fn(); } }
+    if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(t); t = setTimeout(chk, 80); }).observe(box);
+    else window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(chk, 120); });
+    w = box.clientWidth; h = box.clientHeight;
+  }
+  /* ▲ / ▼ : sens de variation d'une grandeur depuis l'état précédent */
+  function trend(now, before, tol) {
+    if (before == null || !isFinite(before) || !isFinite(now)) return '';
+    var d = now - before, s = tol != null ? tol : 0.02 * Math.max(Math.abs(now), Math.abs(before), 1e-30);
+    return d > s ? ' <span class="ixe-up">▲</span>' : d < -s ? ' <span class="ixe-dn">▼</span>' : '';
+  }
   window.IX._ea = { css: css, el: el, sv: sv, num: num, dec: dec, sig: sig, si: si, lab: lab, text: svgText, axes: axes, figure: figure,
-                    Controls: Controls, Anim: Anim, Clock: Clock, onResize: onResize, readouts: readouts, bisect: bisect, C: C, reduce: reduce };
+                    Controls: Controls, Anim: Anim, fullscreen: fullscreen, area: area, sizeOf: sizeOf, watch: watch, trend: trend, EN: EN, Clock: Clock, onResize: onResize, readouts: readouts, bisect: bisect, C: C, reduce: reduce };
 })();
