@@ -72,7 +72,7 @@
     function legend(parent, items) {
       var d = K.el('span', { cls: 'ixe-lg' }, parent);
       d.innerHTML = items.map(function (it) {
-        return '<span><svg width="22" height="8"><line x1="0" x2="22" y1="4" y2="4" stroke="' + it[1] + '" stroke-width="2.4"' + (it[2] ? ' stroke-dasharray="' + it[2] + '"' : '') + '/></svg>' + it[0] + '</span>';
+        return '<span><svg width="22" height="8"><line x1="0" x2="22" y1="4" y2="4" stroke="' + it[1] + '" stroke-width="2.4"' + (it[2] ? ' stroke-dasharray="' + it[2] + '"' : '') + '/></svg><span>' + K.lab(it[0]) + '</span></span>';
       }).join('');
     }
     function build() {

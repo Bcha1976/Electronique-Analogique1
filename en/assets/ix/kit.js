@@ -65,6 +65,16 @@
     '.ixe-badge small{font-weight:600;letter-spacing:0;font-size:.8em;margin-left:6px}',
     '.ixe-tag.ixe-nc{text-transform:none;font-size:13px}',
     '.ixe-phb>.ixe-b{margin-left:auto;padding:2px 8px;font-size:12px}',
+    /* barres de comparaison (une ligne par modèle, cliquable) */
+    '.ixe-bars{display:flex;flex-direction:column;gap:6px;padding:8px 10px 2px;flex:1 1 auto;min-height:0;justify-content:space-around;overflow:auto}',
+    '.ixe-bar{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic nm" "tr tr" "vl vl";gap:2px 8px;align-items:center;text-align:left;background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:5px 8px;cursor:pointer;font:inherit;color:inherit}',
+    '.ixe-bar .ic{grid-area:ic;line-height:0}.ixe-bar .nm{grid-area:nm;font-weight:700;font-size:13px}',
+    '.ixe-bar .tr{grid-area:tr;height:10px;background:#eef1f5;border-radius:5px;overflow:hidden}.ixe-bar .fl{display:block;height:100%;border-radius:5px;transition:width .3s}',
+    '.ixe-bar .vl{grid-area:vl;font-size:13px;font-variant-numeric:tabular-nums}.ixe-bar .vl small{color:#6B6B6B;margin-left:6px}.ixe-bar .vl small.bad{color:#A33A3A;font-weight:700}',
+    '.ixe-bar.off{opacity:.35}',
+    '.ixe-tip{margin:2px 10px;font-size:11px;color:#8a94a6}',
+    '.ixe-verdict{margin:4px 10px 8px;font-size:13px;line-height:1.4;color:#1d2430;border-left:3px solid #1F3A5F;padding-left:8px}',
+    '@media (min-width:900px){.ixe-bar{grid-template-columns:auto auto 1fr;grid-template-areas:"ic nm vl" "tr tr tr"}.ixe-bar .vl{text-align:right}}',
     '.ixe-lg{display:inline-flex;flex-wrap:wrap;gap:2px 12px;font-weight:400;letter-spacing:0;font-size:12px;color:#1d2430}',
     '.ixe-lg>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}',
     /* image mémo : surgit au centre quand l'état change, puis se range dans un coin (cliquer la rappelle) */
@@ -92,7 +102,7 @@
     /* téléphone en portrait : on empile, et on invite à tourner le téléphone */
     '@media (max-width:640px) and (orientation:portrait){.ixe-stage{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,max-content);align-content:start;grid-template-areas:"top" "main" "side" "eq" "ctl" "hint"}.ixe-stage>.ixe-main,.ixe-stage>.ixe-side{min-height:auto}.ixe-stage>.ixe-hint{grid-area:hint}.ixe-pop{max-width:52%}.ixe-pop .m{display:none}.ixe-stage>.ixe-main{height:72vw}.ixe-stage>.ixe-side>.ixe-panel{flex:none;height:60vw}.ixe-full.ixe-stage{overflow:auto}.ixe-hint{display:block;font-size:12.5px;color:#6B6B6B}.ixe-eq{white-space:normal}}',
     /* téléphone en paysage : écran bas, on serre */
-    '@media (max-height:500px) and (orientation:landscape){.ixe-full.ixe-stage{padding:4px;gap:4px}.ixe-full .ixe-ph{padding:3px 8px 0;font-size:11px}.ixe-full .ixe-strip{padding:3px 8px}.ixe-full .ixe-eq{padding:2px 8px}.ixe-full button.ixe-b{padding:3px 7px}.ixe-full .ixe-side>.ixe-panel.ixe-opt{display:none}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-opt{display:flex}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-alt{display:none}.ixe-full button.ixe-swap{display:inline-block}.ixe-full .ixe-long,.ixe-full .ixe-top>.ixe-tag{display:none}.ixe-full .ixe-eq{font-size:13px}}',
+    '@media (max-height:500px) and (orientation:landscape){.ixe-full.ixe-stage{padding:4px;gap:4px}.ixe-full .ixe-ph{padding:3px 8px 0;font-size:11px}.ixe-full .ixe-strip{padding:3px 8px}.ixe-full .ixe-eq{padding:2px 8px}.ixe-full button.ixe-b{padding:3px 7px}.ixe-full .ixe-side>.ixe-panel.ixe-opt{display:none}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-opt{display:flex}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-alt{display:none}.ixe-full button.ixe-swap{display:inline-block}.ixe-full .ixe-long,.ixe-full .ixe-top>.ixe-tag{display:none}.ixe-full .ixe-tip,.ixe-full .ixe-verdict{display:none}.ixe-full .ixe-bars{gap:3px;padding:4px 6px}.ixe-full .ixe-bar{padding:2px 6px;gap:1px 6px;grid-template-columns:1fr auto;grid-template-areas:"nm vl" "tr tr"}.ixe-full .ixe-bar .ic{display:none}.ixe-full .ixe-bar .nm,.ixe-full .ixe-bar .vl{font-size:11.5px}.ixe-full .ixe-bar .tr{height:7px}.ixe-full .ixe-eq{font-size:13px}}',
     '@media (max-width:520px){.ixe-strip{padding:6px 7px}.ixe-sl{flex-basis:100%}.ixe button.ixe-b{padding:5px 8px;font-size:12px}.ixe-v{flex-basis:45%}}'
   ].join('\n');
   function css() {
@@ -384,6 +394,24 @@
     var d = now - before, s = tol != null ? tol : 0.02 * Math.max(Math.abs(now), Math.abs(before), 1e-30);
     return d > s ? ' <span class="ixe-up">▲</span>' : d < -s ? ' <span class="ixe-dn">▼</span>' : '';
   }
+
+  /* Figure à axes fixes qui remplit sa zone (a) : remplace la figure précédente, garde le reste (bulles, etc.). */
+  function fsOf(a) { var z = sizeOf(a); return Math.max(10, Math.min(18, Math.round(Math.min(z.W, z.H * 1.5) / 34))); }
+  function fig(a, o, fs) {
+    [].slice.call(a.querySelectorAll('svg.ixe-fig')).forEach(function (n) { n.remove(); });
+    var z = sizeOf(a), svg = sv('svg', { viewBox: '0 0 ' + z.W + ' ' + z.H, 'class': 'ixe-fig', role: 'img' });
+    a.insertBefore(svg, a.firstChild);
+    o.W = z.W; o.H = z.H; o.fs = fs; o.l = o.l || Math.round(fs * 3.6); o.b = Math.round(fs * 3.5); o.t = Math.round(fs * 2.2); o.r = o.r || Math.round(fs * 1.2); o.ylOut = true;
+    return axes(svg, o);
+  }
+  /* étiquette lisible sur une figure (halo blanc) */
+  function tag(A, x, y, t, fs, attrs) { var a = { 'font-size': fs, 'font-weight': 700, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 }; for (var k in attrs || {}) a[k] = attrs[k]; return svgText(A.top, A.X(x), A.Y(y), t, a); }
+  /* bouton à états (échelles fixes au choix) : labels[i], onChange(i) */
+  function cycle(parent, labels, onChange, start) {
+    var i = start || 0, b = el('button', { type: 'button', cls: 'ixe-b' }, parent, labels[i]);
+    b.addEventListener('click', function () { i = (i + 1) % labels.length; b.textContent = labels[i]; onChange(i); });
+    return { el: b, set: function (j) { i = j; b.textContent = labels[i]; }, get: function () { return i; } };
+  }
   window.IX._ea = { css: css, el: el, sv: sv, num: num, dec: dec, sig: sig, si: si, lab: lab, text: svgText, axes: axes, figure: figure,
-                    Controls: Controls, Anim: Anim, fullscreen: fullscreen, area: area, sizeOf: sizeOf, watch: watch, trend: trend, EN: EN, Clock: Clock, onResize: onResize, readouts: readouts, bisect: bisect, C: C, reduce: reduce };
+                    Controls: Controls, Anim: Anim, fullscreen: fullscreen, area: area, fsOf: fsOf, fig: fig, tag: tag, cycle: cycle, sizeOf: sizeOf, watch: watch, trend: trend, EN: EN, Clock: Clock, onResize: onResize, readouts: readouts, bisect: bisect, C: C, reduce: reduce };
 })();
