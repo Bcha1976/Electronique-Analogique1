@@ -48,6 +48,8 @@
     /* scène : tout l'interactif sur un écran (projecteur, téléphone en paysage), plein écran */
     '.ixe-stage{display:grid;gap:8px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"top top" "main side" "eq eq" "ctl ctl";height:clamp(440px,calc(100vh - 150px),760px);background:#fff}',
     '.ixe-stage>.ixe-top{grid-area:top;margin:0}',
+    '.ixe-stage.ixe-solo{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "main" "eq" "ctl"}',
+    '.ixe-stage .ixe-top>.ixe-pre:empty,.ixe-ph .ixe-pre:empty{display:none}',
     '.ixe-stage>.ixe-main{grid-area:main;min-height:0}',
     '.ixe-stage>.ixe-side{grid-area:side;min-height:0;display:flex;flex-direction:column;gap:8px}',
     '.ixe-stage>.ixe-side>.ixe-panel{flex:1 1 0;min-height:0}',
@@ -412,6 +414,72 @@
     b.addEventListener('click', function () { i = (i + 1) % labels.length; b.textContent = labels[i]; onChange(i); });
     return { el: b, set: function (j) { i = j; b.textContent = labels[i]; }, get: function () { return i; } };
   }
+
+  /* Légende HTML (dans l'en-tête d'un panneau) : items = [[texte, couleur, tirets], …] */
+  function legend(parent, items) {
+    var d = el('span', { cls: 'ixe-lg' }, parent);
+    d.innerHTML = items.map(function (it) { return '<span><svg width="22" height="8"><line x1="0" x2="22" y1="4" y2="4" stroke="' + it[1] + '" stroke-width="2.6"' + (it[2] ? ' stroke-dasharray="' + it[2] + '"' : '') + '/></svg><span>' + lab(it[0]) + '</span></span>'; }).join('');
+    return d;
+  }
+  function setHTML(e, h) { if (e._h !== h) { e.innerHTML = h; e._h = h; } }
+  /* Squelette commun d'un interactif « scène » : préréglages, plein écran, panneau principal (+ panneaux latéraux),
+     ligne d'équations, curseurs. o = { tab, presets:[{label,title,apply,is}], main:{title,badge,legend}, side:[{title,legend,opt}],
+     onChange, cap, relayout }. Renvoie les éléments ; st.layout doit être fourni par le module (axes fixes). */
+  function stage(root, o) {
+    css(); root.innerHTML = '';
+    var st = {}, side = o.side || [];
+    var box = st.box = el('div', { cls: 'ixe ixe-stage' + (side.length ? '' : ' ixe-solo') }, root);
+    st.ctl = Controls(o.onChange || function () {});
+    var top = st.top = el('div', { cls: 'ixe-top' }, box);
+    if (o.presets && o.presets.length) {
+      el('span', { cls: 'ixe-tag' }, top, o.tab || (EN ? 'Presets' : 'Préréglages'));
+      var pre = el('div', { cls: 'ixe-pre' }, top);
+      o.presets.forEach(function (p) { st.ctl.button(pre, p); });
+    }
+    st.tools = el('span', { cls: 'ixe-pre' }, top);
+    el('span', { cls: 'ixe-sp' }, top);
+    function relayout() { if (st.layout) st.layout(); }
+    if (side.some(function (p) { return p.opt; })) {
+      var sw = el('button', { type: 'button', cls: 'ixe-b ixe-swap' }, top, EN ? '⇄ Swap panels' : '⇄ Changer de figure');
+      sw.addEventListener('click', function () { st.sideEl.classList.toggle('ixe-swapped'); relayout(); });
+    }
+    fullscreen(box, top, relayout);
+    function panel(parent, p, cls) {
+      var pn = el('div', { cls: 'ixe-panel ' + cls }, parent), h = el('div', { cls: 'ixe-ph ixe-phb' }, pn), r = { panel: pn, head: h };
+      el('span', {}, h, lab(p.title));
+      if (p.badge) r.badge = el('span', { cls: 'ixe-badge' }, h);
+      r.tools = el('span', { cls: 'ixe-pre', style: 'margin-left:' + (p.badge ? '0' : 'auto') }, h);
+      if (p.legend) legend(el('div', { cls: 'ixe-ph' }, pn), p.legend);
+      r.area = area(pn);
+      return r;
+    }
+    st.main = panel(box, o.main, 'ixe-main');
+    if (side.length) {
+      st.sideEl = el('div', { cls: 'ixe-side' }, box);
+      st.side = side.map(function (p, k) { return panel(st.sideEl, p, p.opt ? 'ixe-opt' : (side.some(function (q) { return q.opt; }) ? 'ixe-alt' : '')); });
+    }
+    st.eq = el('div', { cls: 'ixe-eq' }, box);
+    st.strip = el('div', { cls: 'ixe-strip ixe-ctl' }, box);
+    el('p', { cls: 'ixe-hint' }, box, EN ? 'Turn your phone sideways, or use full screen, to see everything at once.' : 'Tournez le téléphone, ou passez en plein écran, pour tout voir à la fois.');
+    if (o.cap) el('p', { cls: 'ixe-cap' }, root, o.cap);
+    st.watch = function () { watch(box, relayout); };
+    return st;
+  }
+  /* Image mémo (comme au chapitre 4) dans une zone de tracé : surgit en haut à droite quand l'état change, puis se range. */
+  function memo(areaEl, A0) {
+    var pop = el('div', { cls: 'ixe-pop mini', role: 'status' }, areaEl), cur = null, t = 0, last = null;
+    pop.addEventListener('click', function () { if (last) show(last, true); });
+    function place(A) { if (A) { pop.style.setProperty('--r', (A.o.W - A.R) + 'px'); pop.style.setProperty('--t', A.T + 'px'); } }
+    function show(m, big) {
+      last = m; pop.style.color = m.col;
+      pop.innerHTML = m.icon + '<div><div class="t">' + lab(m.t) + '</div><div class="s">' + lab(m.s) + '</div>' + (m.m ? '<div class="m">' + m.m + '</div>' : '') + '</div>';
+      clearTimeout(t);
+      if (!big) { pop.classList.add('mini'); pop.classList.remove('in'); return; }
+      pop.classList.remove('mini', 'in'); void pop.offsetWidth; pop.classList.add('in');
+      t = setTimeout(function () { pop.classList.add('mini'); pop.classList.remove('in'); }, 2200);
+    }
+    return { set: function (key, m, A) { place(A); if (key !== cur) { var first = cur === null; cur = key; show(m, !first); } } };
+  }
   window.IX._ea = { css: css, el: el, sv: sv, num: num, dec: dec, sig: sig, si: si, lab: lab, text: svgText, axes: axes, figure: figure,
-                    Controls: Controls, Anim: Anim, fullscreen: fullscreen, area: area, fsOf: fsOf, fig: fig, tag: tag, cycle: cycle, sizeOf: sizeOf, watch: watch, trend: trend, EN: EN, Clock: Clock, onResize: onResize, readouts: readouts, bisect: bisect, C: C, reduce: reduce };
+                    Controls: Controls, Anim: Anim, fullscreen: fullscreen, area: area, fsOf: fsOf, fig: fig, tag: tag, cycle: cycle, legend: legend, setHTML: setHTML, stage: stage, memo: memo, sizeOf: sizeOf, watch: watch, trend: trend, EN: EN, Clock: Clock, onResize: onResize, readouts: readouts, bisect: bisect, C: C, reduce: reduce };
 })();

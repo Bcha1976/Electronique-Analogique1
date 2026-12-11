@@ -341,62 +341,9 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <div class="lab" id="explorer">
     <h3>Déplacez le point Q</h3>
     <p style="font-size:16px;color:var(--muted)">Changez E<sub>0</sub> et R : la droite de charge pivote, Q glisse sur la caractéristique, et le modèle petit signal (r<sub>d</sub>, V<sub>0</sub>) se recalcule. La droite orange garde toujours une pente négative.</p>
-    <div class="ctrls">
-      <label class="ctrl" for="e0"><span>E<sub>0</sub> (V)</span> <output id="e0o">5,0</output><input id="e0" type="range" min="1" max="12" step="0.1" value="5"></label>
-      <label class="ctrl" for="rr"><span>R (Ω)</span> <output id="rro">1000</output><input id="rr" type="range" min="100" max="5000" step="50" value="1000"></label>
-    </div>
-    <canvas id="cv" width="800" height="420" aria-label="Caractéristique de la diode, droite de charge et tangente au point Q"></canvas>
-    <div class="vals">
-      <div class="val"><span class="nt">V_Q</span><b id="vq">—</b></div>
-      <div class="val"><span class="nt">I_Q</span><b id="iq">—</b></div>
-      <div class="val"><span class="nt">r_d = nV_T/I_Q</span><b id="rd">—</b></div>
-      <div class="val"><span class="nt">V_0 = V_Q − r_d I_Q</span><b id="v0">—</b></div>
-    </div>
+    <div class="ix" data-ix="x-point-q"></div>
   </div>
-<script>
-(function(){
-  // point mis en évidence : halo, anneau blanc, disque plein (visible quand il se déplace)
-  const qdot=(c,x,y,col,r)=>{r=r||8;c.save();c.globalAlpha=.22;c.fillStyle=col;c.beginPath();c.arc(x,y,r+7,0,7);c.fill();c.globalAlpha=1;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=2.5;c.strokeStyle='#FFFFFF';c.stroke();c.restore();};
-  const IS=8.7e-15, VT=0.02585, n=1;
-  const f=v=>IS*(Math.exp(v/(n*VT))-1), fp=v=>IS/(n*VT)*Math.exp(v/(n*VT));
-  const $=id=>document.getElementById(id);
-  const fmt=(x,d)=>x.toFixed(d).replace('.',',');
-  const cv=$('cv'), ctx=cv.getContext('2d');
-  function solve(E,R){ // Newton sur g(v)=f(v)-(E-v)/R
-    let v=0.6; for(let k=0;k<60;k++){const g=f(v)-(E-v)/R, d=fp(v)+1/R; const s=g/d; v-=Math.max(-0.1,Math.min(0.1,s)); if(Math.abs(s)<1e-12)break;} return v;}
-  function css(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
-  function draw(){
-    const E=+$('e0').value, R=+$('rr').value;
-    $('e0o').textContent=fmt(E,1); $('rro').textContent=String(R);
-    const vq=solve(E,R), iq=(E-vq)/R, rd=n*VT/(iq+IS), v0=vq-rd*iq;
-    $('vq').textContent=fmt(vq,3)+' V'; $('iq').textContent=fmt(iq*1e3,2)+' mA';
-    $('rd').textContent=fmt(rd,1)+' Ω'; $('v0').textContent=fmt(v0,3)+' V';
-    // fenêtre : zoom autour de Q
-    const W=cv.width,H=cv.height,L=64,B=48,T=16,Rm=16;
-    const xmin=Math.max(0,vq-0.12), xmax=vq+0.06, ymax=Math.max(iq*2.2, 1e-3);
-    cv.dataset.sc=[xmin,xmax,ymax].map(v=>v.toPrecision(4)).join('|');
-    const X=v=>L+(v-xmin)/(xmax-xmin)*(W-L-Rm), Y=i=>H-B-(i/ymax)*(H-B-T);
-    ctx.clearRect(0,0,W,H); ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='#E3E9F0'; ctx.lineWidth=1; ctx.font='13px "IBM Plex Sans", Arial'; ctx.fillStyle='#56657A';
-    for(let k=0;k<=5;k++){const i=ymax*k/5, y=Y(i); ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(W-Rm,y); ctx.stroke(); ctx.textAlign='right'; ctx.fillText(fmt(i*1e3,1),L-8,y+4);}
-    for(let k=0;k<=6;k++){const v=xmin+(xmax-xmin)*k/6, x=X(v); ctx.beginPath(); ctx.moveTo(x,T); ctx.lineTo(x,H-B); ctx.stroke(); ctx.textAlign='center'; ctx.fillText(fmt(v,3),x,H-B+18);}
-    ctx.fillStyle='#1B2733'; ctx.textAlign='center'; ctx.fillText('v (V)',(L+W)/2,H-8);
-    ctx.save(); ctx.translate(16,(H-B)/2); ctx.rotate(-Math.PI/2); ctx.fillText('i (mA)',0,0); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.rect(L,T,W-L-Rm,H-B-T); ctx.clip();
-    const line=(fn,col,w,dash)=>{ctx.strokeStyle=col; ctx.lineWidth=w; ctx.setLineDash(dash||[]); ctx.beginPath(); for(let k=0;k<=300;k++){const v=xmin+(xmax-xmin)*k/300; const y=Y(fn(v)); k?ctx.lineTo(X(v),y):ctx.moveTo(X(v),y);} ctx.stroke(); ctx.setLineDash([]);};
-    line(v=>(E-v)/R,'#C55A11',2.5);
-    line(v=>iq+(v-vq)/rd,'#C55A11',1.5,[6,5]);
-    line(f,'#1F4E79',2.8);
-    ctx.restore();
-    ctx.fillStyle='#C55A11'; qdot(ctx,X(vq),Y(iq),'#C55A11',9.5);
-    ctx.fillStyle='#1B2733'; ctx.textAlign='left'; ctx.fillText('Q',X(vq)+14,Y(iq)-10);
-    ctx.textAlign='left'; ctx.fillStyle='#1F4E79'; ctx.fillText('— caractéristique',L+10,T+16);
-    ctx.fillStyle='#C55A11'; ctx.fillText('— droite de charge, pente −1/R',L+10,T+34); ctx.fillText('- - tangente en Q',L+10,T+52);
-  }
-  $('e0').addEventListener('input',draw); $('rr').addEventListener('input',draw);
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(draw);} draw();
-})();
-</script>
+
 </section>
 </section>
 </section>
@@ -513,7 +460,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <p>© 2026 Bassem CHAABANE · Contenu pédagogique sous licence <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Les documents de tiers cités (notes d’application, ouvrages, cours) restent la propriété de leurs auteurs et éditeurs.</p>
 <p>Remarques à l’auteur : <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5B%C3%89lectronique%20Analogique%201%5D%20Question%20%E2%80%93%20Chapitre%201%20%C2%B7%20Grandeurs%20et%20mod%C3%A8les%20lin%C3%A9aires&amp;body=Page%20%3A%20Chapitre%201%20%C2%B7%20Grandeurs%20et%20mod%C3%A8les%20lin%C3%A9aires%0D%0ASection%2C%20%C3%A9quation%2C%20figure%20ou%20exercice%20%3A%0D%0A%0D%0AMa%20question%20%3A%0D%0A%0D%0A">Question</a> · <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5B%C3%89lectronique%20Analogique%201%5D%20Suggestion%20%E2%80%93%20Chapitre%201%20%C2%B7%20Grandeurs%20et%20mod%C3%A8les%20lin%C3%A9aires&amp;body=Page%20%3A%20Chapitre%201%20%C2%B7%20Grandeurs%20et%20mod%C3%A8les%20lin%C3%A9aires%0D%0ASection%20concern%C3%A9e%20%3A%0D%0A%0D%0AMa%20suggestion%20%3A%0D%0A%0D%0A">Suggestion</a> · <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5B%C3%89lectronique%20Analogique%201%5D%20Signalement%20d%E2%80%99erreur%20%E2%80%93%20Chapitre%201%20%C2%B7%20Grandeurs%20et%20mod%C3%A8les%20lin%C3%A9aires&amp;body=Page%20%3A%20Chapitre%201%20%C2%B7%20Grandeurs%20et%20mod%C3%A8les%20lin%C3%A9aires%0D%0ASection%2C%20%C3%A9quation%2C%20figure%20ou%20exercice%20%3A%0D%0A%0D%0ADescription%20de%20l%E2%80%99erreur%20%3A%0D%0A%0D%0ACorrection%20propos%C3%A9e%20%28facultatif%29%20%3A%0D%0A%0D%0A">Signaler une erreur</a></p>
 </div>
-<script src="assets/site.js"></script><script src="assets/menu3d.js"></script><script src="assets/ix/kit.js"></script><script src="assets/ix/linearisation.js"></script><script>
+<script src="assets/site.js"></script><script src="assets/menu3d.js"></script><script src="assets/ix/kit.js"></script><script src="assets/ix/x-point-q.js"></script><script src="assets/ix/linearisation.js"></script><script>
 (function(){
   var imgs=[].slice.call(document.querySelectorAll('figure .paper img'));
   if(!imgs.length) return;

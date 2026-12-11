@@ -432,67 +432,9 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <div class="lab" id="explorer">
     <h3>Redressement et condensateur de filtrage</h3>
     <p style="font-size:16px;color:var(--muted)">Modèle à seuil (V<sub>0</sub> = 0,7 V), source à 50 Hz. Valeurs par défaut : exercice 2 du chapitre (V<sub>m</sub> = 12 V, R = 1 kΩ, C = 100 µF, soit RC = 5T). Faites varier R et C : l’ondulation simulée suit la formule tant que RC ≫ T ; la formule, qui suppose une décharge pendant toute la période, la surestime un peu.</p>
-    <div class="ctrls">
-      <label class="ctrl" for="vm"><span>V<sub>m</sub> (V)</span> <output id="vmo">12</output><input id="vm" type="range" min="2" max="20" step="0.5" value="12"></label>
-      <label class="ctrl" for="rl"><span>R</span> <output id="rlo">1 kΩ</output><input id="rl" type="range" min="0" max="100" step="any" value="50"></label>
-      <label class="ctrl" for="cc"><span>C</span> <output id="cco">100 µF</output><input id="cc" type="range" min="0" max="100" step="any" value="66.6667"></label>
-    </div>
-    <canvas id="cv" width="800" height="400" aria-label="Tension d’entrée, sortie sans condensateur et sortie avec condensateur sur quatre périodes"></canvas>
-    <div class="vals">
-      <div class="val"><span class="nt">RC / T</span><b id="rct">—</b></div>
-      <div class="val"><span class="nt">ΔV simulé</span><b id="dvs">—</b></div>
-      <div class="val"><span class="nt">ΔV formule</span><b id="dvf">—</b></div>
-      <div class="val"><span class="nt">V moyenne</span><b id="vmoy">—</b></div>
-    </div>
+    <div class="ix" data-ix="x-redresseur"></div>
   </div>
-<script>
-(function(){
-  const V0=0.7, F=50, T=1/F;
-  const $=id=>document.getElementById(id);
-  const fmt=(x,d)=>x.toFixed(d).replace('.',',');
-  const cv=$('cv'), ctx=cv.getContext('2d');
-  // curseurs logarithmiques : R_L de 100 Ω à 10 kΩ, C de 1 µF à 1000 µF
-  const rOf=p=>100*Math.pow(100,p/100), cOf=p=>1e-6*Math.pow(1000,p/100);
-  const fR=r=>r>=9995?Math.round(r/1000)+' kΩ':r>=1000?fmt(r/1000,2).replace(/0$/,'').replace(/,0$/,'')+' kΩ':Math.round(r)+' Ω';
-  const fC=c=>{const u=c*1e6; return (u>=100?Math.round(u):u>=10?fmt(u,1):fmt(u,2))+' µF';};
-  const fV=v=>Math.abs(v)<1?fmt(v*1000,0)+' mV':fmt(v,2)+' V';
-  function draw(){
-    const Vm=+$('vm').value, R=rOf(+$('rl').value), C=cOf(+$('cc').value), RC=R*C;
-    $('vmo').textContent=fmt(Vm,1).replace(/,0$/,''); $('rlo').textContent=fR(R); $('cco').textContent=fC(C);
-    // simulation : diode à seuil sans résistance, vs = max(vC décroissant, ve − V0)
-    const P=4, N=2400, dt=P*T/N, k=Math.exp(-dt/RC);
-    const ve=[], v1=[], v2=[]; let vc=0;
-    for(let n=0;n<=N;n++){const t=n*dt, e=Vm*Math.sin(2*Math.PI*F*t);
-      vc=Math.max(vc*k, e-V0, 0); ve.push(e); v1.push(Math.max(e-V0,0)); v2.push(vc);}
-    let mx=-1e9, mn=1e9, s=0; const n0=Math.round(N*(P-1)/P);
-    for(let n=n0;n<=N;n++){mx=Math.max(mx,v2[n]); mn=Math.min(mn,v2[n]); s+=v2[n];}
-    const dvs=mx-mn, dvf=(Vm-V0)*T/RC, moy=s/(N-n0+1);
-    $('rct').textContent=fmt(RC/T,RC/T<10?2:1); $('dvs').textContent=fV(dvs);
-    $('dvf').textContent=RC/T<1?'hors domaine':fV(dvf); $('vmoy').textContent=fV(moy);
-    const W=cv.width,H=cv.height,L=56,B=44,Tp=40,Rm=16, ymax=Math.ceil(Vm/2)*2+1, ymin=-ymax;
-    cv.dataset.sc=String(ymax);
-    const X=t=>L+t/(P*T)*(W-L-Rm), Y=v=>Tp+(ymax-v)/(ymax-ymin)*(H-B-Tp);
-    ctx.clearRect(0,0,W,H); ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
-    ctx.font='13px "IBM Plex Sans", Arial'; ctx.lineWidth=1; ctx.strokeStyle='#E3E9F0'; ctx.fillStyle='#56657A';
-    const step=ymax>12?5:2;
-    for(let v=Math.ceil(ymin/step)*step; v<=ymax; v+=step){const y=Y(v); ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(W-Rm,y); ctx.stroke(); ctx.textAlign='right'; ctx.fillText(String(v).replace('-','−'),L-8,y+4);}
-    for(let q=0;q<=P*2;q++){const x=X(q*T/2); ctx.beginPath(); ctx.moveTo(x,Tp); ctx.lineTo(x,H-B); ctx.stroke(); ctx.textAlign='center'; ctx.fillText(fmt(q/2,1).replace(',0',''),x,H-B+18);}
-    ctx.fillStyle='#1B2733'; ctx.textAlign='center'; ctx.fillText('t / T',(L+W)/2,H-8);
-    ctx.save(); ctx.translate(14,(H-B+Tp)/2); ctx.rotate(-Math.PI/2); ctx.fillText('tension (V)',0,0); ctx.restore();
-    const line=(arr,col,w,dash)=>{ctx.strokeStyle=col; ctx.lineWidth=w; ctx.setLineDash(dash||[]); ctx.beginPath();
-      for(let n=0;n<=N;n+=2){const x=X(n*dt), y=Y(arr[n]); n?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); ctx.setLineDash([]);};
-    line(ve,'#56657A',1.4,[5,4]); line(v1,'#1F4E79',2.2); line(v2,'#C55A11',2.6);
-    // repère de la crête V_m − V_0
-    ctx.strokeStyle='#8A97A8'; ctx.setLineDash([2,3]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(L,Y(Vm-V0)); ctx.lineTo(W-Rm,Y(Vm-V0)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.textAlign='left'; ctx.font='13px "IBM Plex Sans", Arial';
-    const lg=[['#56657A','- - v_e'],['#1F4E79','— v_s sans C'],['#C55A11','— v_s avec C']]; let xx=L+6;
-    for(const [c,t] of lg){ctx.fillStyle=c; ctx.fillText(t,xx,22); xx+=ctx.measureText(t).width+22;}
-    ctx.fillStyle='#56657A'; ctx.textAlign='right'; ctx.fillText('V_m − V_0 = '+fmt(Vm-V0,1)+' V',W-Rm-4,22);
-  }
-  ['vm','rl','cc'].forEach(id=>$(id).addEventListener('input',draw));
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(draw);} draw();
-})();
-</script>
+
 </section>
 <section id="num3.5.3ac3-sec-doubleurdoubleur-de-tension" class="level3 unnumbered">
 <h3 id="c3-sec-doubleur" class="unnumbered"><span class="num">3.5.3</span>Doubleur de tension</h3>
@@ -603,6 +545,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
       ['rs','R<sub>S</sub>',50,1000,220,'log',fR],['rl','Charge R<sub>L</sub>',100,10e3,1000,'loginf',fR],['vz','V<sub>Z</sub>',3,15,10,'lin',fV,0.1],['rz','r<sub>Z</sub>',0,30,10,'lin',r=>Math.round(r)+' Ω',1]],
       note:'P<sub>ZM</sub> = 0,5 W et I<sub>Z,min</sub> = 2 mA, comme dans l’exemple de la section 3.5.7. L’ondulation est celle d’un redresseur double alternance (100 Hz).'}
   };
+  let isc=0; const VR={crete:[-22,22],ecr:[-11,11],clamp:[-12,22],zener:[0,30]}, IR={crete:[0.2,2],ecr:[0.005,0.05],clamp:[0.01,0.1],zener:[0.05,0.5]}, VLO={crete:-42,clamp:-22,ecr:-12,zener:-16};
   let mode='crete', D=null, cur=0, playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, last=0;
   if(!playing){$('xc-play').textContent='Lecture'; $('xc-play').setAttribute('aria-pressed','false');}
   const toP=(v,c)=>c[5]==='lin'?v:(v===Infinity?1000:1000*Math.log(v/c[2])/Math.log(c[3]/c[2])*(c[5]==='loginf'?0.98:1));
@@ -782,9 +725,9 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
   function drawT(){
     const g=geomT(), p=D.p, n=D.t.length;
     tx.fillStyle='#FFFFFF'; tx.fillRect(0,0,g.W,g.H);
-    let vmin=Math.min(...D.ve,...D.vs), vmax=Math.max(...D.ve,...D.vs); if(mode==='zener'){vmin=0;} const pad=(vmax-vmin)*0.08||1; vmin-=pad; vmax+=pad; {const st=(vmax-vmin)>20?5:((vmax-vmin)>8?2:1); vmin=Math.floor(vmin/st)*st; vmax=Math.ceil(vmax/st)*st;}
+    let [vmin,vmax]=VR[mode]; // échelles fixes (révision 2026-12)
     const X=t=>g.L+t/D.tw*(g.W-g.L-g.R), Y=v=>g.yb-(v-vmin)/(vmax-vmin)*(g.yb-g.T);
-    const imax=niceUp(Math.max(1e-6,...D.id.map(Math.abs))*1.15), sc0=(ctt.dataset.sc=[vmin,vmax,imax].map(v=>v.toPrecision(4)).join('|')), Yi=i=>g.ib-i/imax*(g.ib-g.it);
+    const imax=IR[mode][isc], sc0=(ctt.dataset.sc=[vmin,vmax,imax].map(v=>v.toPrecision(4)).join('|')), Yi=i=>g.ib-i/imax*(g.ib-g.it);
     tx.font='13px "IBM Plex Sans", Arial'; tx.lineWidth=1;
     const vs=[0.5,1,2,5,10].find(s=>(vmax-vmin)/s<=8);
     for(let v=Math.ceil(vmin/vs)*vs;v<=vmax;v+=vs){const y=Y(v); tx.strokeStyle=Math.abs(v)<1e-9?'#B9C4D0':GRID; tx.beginPath(); tx.moveTo(g.L,y); tx.lineTo(g.W-g.R,y); tx.stroke(); tx.fillStyle=GR; tx.textAlign='right'; tx.fillText(fmt(v,vs<1?1:0),g.L-8,y+4);}
@@ -828,9 +771,9 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
     if(mode==='ecr'||mode==='zener'){
       // caractéristique de transfert, avec le point instantané
       let xr,yr,f,xl,yl;
-      if(mode==='ecr'){const m=p.vm*1.1; xr=[-m,m]; yr=[-m,m]; xl='v_e (V)'; yl='v_s (V)';
+      if(mode==='ecr'){const m=11; xr=[-m,m]; yr=[-m,m]; xl='v_e (V)'; yl='v_s (V)';
         f=ve=>{const gg=p.rl===Infinity?1:p.rl/(p.r+p.rl); let vs=ve*gg; if(vs-p.vp>p.v0){const gl=p.rl===Infinity?0:1/p.rl; vs=p.rd>0?(ve/p.r+(p.vp+p.v0)/p.rd)/(1/p.r+gl+1/p.rd):p.vp+p.v0;} return vs;};}
-      else {xr=[0,26]; yr=[0,Math.max(16,p.vz*1.3)]; xl='V_e (V)'; yl='V_L (V)';
+      else {xr=[0,26]; yr=[0,20]; xl='V_e (V)'; yl='V_L (V)';
         f=ve=>{const gl=p.rl===Infinity?0:1/p.rl; let vl=ve/p.rs/(1/p.rs+gl); if(vl>=p.vz) vl=p.rz>0?(ve/p.rs+p.vz/p.rz)/(1/p.rs+gl+1/p.rz):p.vz; return vl;};}
       cxx.dataset.sc=mode+xr.concat(yr).map(v=>v.toPrecision(4)).join('|');
       const {X,Y}=axes(xx,g,xr,yr,xl,yl);
@@ -848,7 +791,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
         xx.strokeStyle=GR; xx.setLineDash([3,3]); xx.beginPath(); xx.moveTo(X(vk),Y(0)); xx.lineTo(X(vk),Y(p.vz)); xx.stroke(); xx.setLineDash([]);}}
     } else {
       // caractéristique de la diode (modèle à seuil avec r_D = 5 Ω) et point instantané
-      const vdmin=Math.min(...D.vd), imax=niceUp(Math.max(1e-4,...D.id)*1.15), vlo=-niceUp(Math.max(1,-vdmin*1.05));
+      const vdmin=Math.min(...D.vd), imax=IR[mode][isc], vlo=VLO[mode];
       cxx.dataset.sc=mode+[vlo,imax,p.v0].map(v=>v.toPrecision(4)).join('|');
       const {X,Y}=axes(xx,g,[vlo,Math.max(1.2,p.v0*1.6)],[-imax*0.08*1e3,imax*1e3],'v_D (V)','i_D (mA)');
       xx.strokeStyle=NAVY; xx.lineWidth=2.4; xx.beginPath(); xx.moveTo(X(vlo),Y(0)); xx.lineTo(X(p.v0),Y(0)); xx.lineTo(X(p.v0+5*imax),Y(imax*1e3)); xx.stroke();
@@ -859,6 +802,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
       xx.fillStyle=GR; xx.fillText('tension inverse de crête : '+fV(-lo),X(lo)+4,Y(0)-10);
     }
   }
+  (function(){const b=document.createElement('button');b.type='button';b.id='xc-isc';b.className='xbtn';b.textContent='échelle du courant ×10';b.style.marginLeft='8px';const pl=$('xc-play');pl.parentNode.insertBefore(b,pl.nextSibling);b.addEventListener('click',()=>{isc=1-isc;b.textContent=isc?'échelle du courant ×1':'échelle du courant ×10';b.setAttribute('aria-pressed',isc?'true':'false');drawAll();});})();
   function drawAll(){ if(cur>=D.t.length) cur=0; drawSch(); drawT(); drawX(); }
   function setMode(m){mode=m; document.querySelectorAll('#xc .presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')); buildCtrls(); cur=0; compute(); drawAll();}
   document.querySelectorAll('#xc .presets button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
@@ -1002,7 +946,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <p>© 2026 Bassem CHAABANE · Contenu pédagogique sous licence <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Les documents de tiers cités (notes d’application, ouvrages, cours) restent la propriété de leurs auteurs et éditeurs.</p>
 <p>Remarques à l’auteur : <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5B%C3%89lectronique%20Analogique%201%5D%20Question%20%E2%80%93%20Chapitre%203%20%C2%B7%20La%20diode&amp;body=Page%20%3A%20Chapitre%203%20%C2%B7%20La%20diode%0D%0ASection%2C%20%C3%A9quation%2C%20figure%20ou%20exercice%20%3A%0D%0A%0D%0AMa%20question%20%3A%0D%0A%0D%0A">Question</a> · <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5B%C3%89lectronique%20Analogique%201%5D%20Suggestion%20%E2%80%93%20Chapitre%203%20%C2%B7%20La%20diode&amp;body=Page%20%3A%20Chapitre%203%20%C2%B7%20La%20diode%0D%0ASection%20concern%C3%A9e%20%3A%0D%0A%0D%0AMa%20suggestion%20%3A%0D%0A%0D%0A">Suggestion</a> · <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5B%C3%89lectronique%20Analogique%201%5D%20Signalement%20d%E2%80%99erreur%20%E2%80%93%20Chapitre%203%20%C2%B7%20La%20diode&amp;body=Page%20%3A%20Chapitre%203%20%C2%B7%20La%20diode%0D%0ASection%2C%20%C3%A9quation%2C%20figure%20ou%20exercice%20%3A%0D%0A%0D%0ADescription%20de%20l%E2%80%99erreur%20%3A%0D%0A%0D%0ACorrection%20propos%C3%A9e%20%28facultatif%29%20%3A%0D%0A%0D%0A">Signaler une erreur</a></p>
 </div>
-<script src="assets/site.js"></script><script src="assets/menu3d.js"></script><script src="assets/ix/kit.js"></script><script src="assets/ix/diode-modeles.js"></script><script>
+<script src="assets/site.js"></script><script src="assets/menu3d.js"></script><script src="assets/ix/kit.js"></script><script src="assets/ix/x-redresseur.js"></script><script src="assets/ix/diode-modeles.js"></script><script>
 (function(){
   var imgs=[].slice.call(document.querySelectorAll('figure .paper img'));
   if(!imgs.length) return;

@@ -874,6 +874,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 </div>
 <script>
 (function(){
+  let ysc=0; const YS=[0.005,0.02,0.08], YL=['i_C scale 0–5 mA', 'i_C scale 0–20 mA', 'i_C scale 0–80 mA'];
   // point mis en évidence : halo, anneau blanc, disque plein (visible quand il se déplace)
   // échelles arrondies (moins de sauts d'échelle) ; data-sc publie l'échelle : le « fantôme » n'est montré que si elle n'a pas changé
   const niceUp=v=>{const e=Math.pow(10,Math.floor(Math.log10(v))), m=v/e; return [1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(k=>k>=m-1e-9)*e;};
@@ -928,7 +929,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
     // --- tracé
     const W=cv.width,H=cv.height,L=62,Bm=48,T=16,Rm=20;
     const Isat=s.VCC/(s.RC+s.RE/s.a);
-    let ymax=niceUp(Math.max(Isat,s.ICa,s.IC)*1.15); const xmax=s.VCC*1.06; cv.dataset.sc=ymax.toPrecision(4)+'|'+xmax.toPrecision(4);
+    let ymax=YS[ysc]; const xmax=21.2; // échelles fixes (révision 2026-12) : i_C par bouton, v_CE jusqu’à V_CC max cv.dataset.sc=ymax.toPrecision(4)+'|'+xmax.toPrecision(4);
     const X=v=>L+v/xmax*(W-L-Rm), Y=i=>H-Bm-(i/ymax)*(H-Bm-T);
     ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
     ctx.font='13px "IBM Plex Sans", Arial'; ctx.lineWidth=1;
@@ -976,6 +977,8 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
   ['xa-vcc','xa-r1','xa-r2','xa-rc','xa-re','xa-b','xa-rl','xa-sig'].forEach(id=>$(id).addEventListener('input',()=>{document.querySelectorAll('#xa .presets button').forEach(b=>b.setAttribute('aria-pressed','false')); draw();}));
   $('xa-rl').value=pOfRl(2.2);
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(draw);} draw();
+
+  (function(){const g=document.querySelector('#xa .presets'); if(!g)return; const b=document.createElement('button'); b.type='button'; b.textContent=YL[0]; b.title='fixed scale, changed only by this button'; g.appendChild(b); b.addEventListener('click',()=>{ysc=(ysc+1)%3; b.textContent=YL[ysc]; b.setAttribute('aria-pressed','false'); draw();});})();
 })();
 </script>
 

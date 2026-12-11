@@ -692,7 +692,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
   }
   function drawPlan(s,n){
     const W=cp.width,H=cp.height,L=58,Bm=46,T=14,Rm=16;
-    const icm=s.ic.length?Math.max(...s.ic)*1e3*1.08:0, ymax=Math.min(24,niceUp(Math.max(4, s.IC*1e3*2.6, icm))), sc0=(cp.dataset.sc=String(ymax)), {X,Y}=axes(cx,W,H,L,Bm,T,Rm,13,ymax,2,ymax>16?4:(ymax>8?2:1),'v_CE (V)','i_C (mA)');
+    const icm=s.ic.length?Math.max(...s.ic)*1e3*1.08:0, ymax=6 /* échelle fixe (révision 2026-12) */, sc0=(cp.dataset.sc=String(ymax)), {X,Y}=axes(cx,W,H,L,Bm,T,Rm,13,ymax,2,ymax>16?4:(ymax>8?2:1),'v_CE (V)','i_C (mA)');
     cx.save();cx.beginPath();cx.rect(L,T,W-L-Rm,H-Bm-T);cx.clip();
     const Rdc=RC+RE*(B+1)/B;
     cx.strokeStyle='#404040';cx.lineWidth=2;cx.beginPath();cx.moveTo(X(0),Y(VCC/Rdc*1e3));cx.lineTo(X(VCC),Y(0));cx.stroke();
