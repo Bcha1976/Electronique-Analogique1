@@ -88,7 +88,7 @@
     '.ixe-full .ixe-sl{font-size:clamp(13px,1.8vh,20px)}',
     'body.ixe-lock{overflow:hidden}',
     /* téléphone en portrait : on empile, et on invite à tourner le téléphone */
-    '@media (max-width:640px) and (orientation:portrait){.ixe-stage{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"top" "main" "side" "eq" "ctl"}.ixe-stage>.ixe-main{height:72vw}.ixe-stage>.ixe-side>.ixe-panel{flex:none;height:60vw}.ixe-full.ixe-stage{overflow:auto}.ixe-hint{display:block;font-size:12.5px;color:#6B6B6B}.ixe-eq{white-space:normal}}',
+    '@media (max-width:640px) and (orientation:portrait){.ixe-stage{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,max-content);align-content:start;grid-template-areas:"top" "main" "side" "eq" "ctl" "hint"}.ixe-stage>.ixe-main,.ixe-stage>.ixe-side{min-height:auto}.ixe-stage>.ixe-hint{grid-area:hint}.ixe-pop{max-width:52%}.ixe-pop .m{display:none}.ixe-stage>.ixe-main{height:72vw}.ixe-stage>.ixe-side>.ixe-panel{flex:none;height:60vw}.ixe-full.ixe-stage{overflow:auto}.ixe-hint{display:block;font-size:12.5px;color:#6B6B6B}.ixe-eq{white-space:normal}}',
     /* téléphone en paysage : écran bas, on serre */
     '@media (max-height:500px) and (orientation:landscape){.ixe-full.ixe-stage{padding:4px;gap:4px}.ixe-full .ixe-ph{padding:3px 8px 0;font-size:11px}.ixe-full .ixe-strip{padding:3px 8px}.ixe-full .ixe-eq{padding:2px 8px}.ixe-full button.ixe-b{padding:3px 7px}.ixe-full .ixe-side>.ixe-panel.ixe-opt{display:none}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-opt{display:flex}.ixe-full .ixe-side.ixe-swapped>.ixe-panel.ixe-alt{display:none}.ixe-full button.ixe-swap{display:inline-block}.ixe-full .ixe-long,.ixe-full .ixe-top>.ixe-tag{display:none}.ixe-full .ixe-eq{font-size:13px}}',
     '@media (max-width:520px){.ixe-strip{padding:6px 7px}.ixe-sl{flex-basis:100%}.ixe button.ixe-b{padding:5px 8px;font-size:12px}.ixe-v{flex-basis:45%}}'
@@ -357,7 +357,7 @@
       var req = box.requestFullscreen || box.webkitRequestFullscreen;
       if (req) {
         var r = req.call(box);
-        if (r && r.catch) r.catch(function () { fake = true; sync(); });
+        if (r && r.then) r.then(function () { try { var o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(function () {}); } catch (e) {} }, function () { fake = true; sync(); });
       } else { fake = true; sync(); }
     });
     document.addEventListener('fullscreenchange', sync);

@@ -49,14 +49,14 @@
     tab: 'Table 4.3', cut: 'CUT-OFF', act: 'ACTIVE', sat: 'SATURATION', out: 'OUTPUT: i_C(v_CE) AND LOAD LINE',
     inp: 'INPUT: i_B(v_BE) AND INPUT LINE', tr: 'TRANSFER v_CE(V_BB)', swap: '⇄ Input / transfer', zin: '🔍 Knee 0–1 V', zout: '↔ Full 0–10 V', forced: 'forced β',
     hint: 'Turn your phone sideways, or use full screen, to see everything at once.',
-    cap: 'Ebers–Moll equations with the Early effect (<i>I</i><sub>S</sub> = 1.2·10<sup>−14</sup> A, <i>V</i><sub>A</sub> = 100 V, β<sub>R</sub> = 0.12, a teaching choice that reproduces point E). Fixed axes; pale: previous state. The equation line rounds the values.',
+    cap: 'Ebers–Moll equations with the Early effect (<i>I</i><sub>S</sub> = 1.2·10<sup>−14</sup> A, <i>V</i><sub>A</sub> = 100 V, β<sub>R</sub> = 0.12, a teaching choice that reproduces point E). Fixed axes; ▲/▼: change since the previous setting. The equation line rounds the values.',
     memo: { cut: ['Open switch', 'I_C = 0'], act: ['Resistance set by I_B', 'I_C ≈ β I_B'], sat: ['Closed switch', 'V_CE ≈ 0'] }, memoTag: 'memory aid · model: fig. 4.10',
     pre: { A: 'A<span class="ixe-long"> · cut-off</span>', B: 'B', C: 'C<span class="ixe-long"> · active</span>', D: 'D', E: 'E<span class="ixe-long"> · saturation</span>' }
   } : {
     tab: 'Tableau 4.3', cut: 'BLOQUÉ', act: 'ACTIF', sat: 'SATURÉ', out: 'SORTIE : i_C(v_CE) ET DROITE DE CHARGE',
     inp: 'ENTRÉE : i_B(v_BE) ET DROITE D’ENTRÉE', tr: 'TRANSFERT v_CE(V_BB)', swap: '⇄ Entrée / transfert', zin: '🔍 Coude 0–1 V', zout: '↔ Tout 0–10 V', forced: 'β forcé',
     hint: 'Tournez le téléphone, ou passez en plein écran, pour tout voir à la fois.',
-    cap: 'Équations d’Ebers et Moll avec l’effet Early (<i>I</i><sub>S</sub> = 1,2·10<sup>−14</sup> A, <i>V</i><sub>A</sub> = 100 V, β<sub>R</sub> = 0,12, choix pédagogique qui redonne le point E). Axes fixes ; en pâle : l’état précédent. La ligne d’équations arrondit les valeurs.',
+    cap: 'Équations d’Ebers et Moll avec l’effet Early (<i>I</i><sub>S</sub> = 1,2·10<sup>−14</sup> A, <i>V</i><sub>A</sub> = 100 V, β<sub>R</sub> = 0,12, choix pédagogique qui redonne le point E). Axes fixes ; ▲/▼ : variation depuis le réglage précédent. La ligne d’équations arrondit les valeurs.',
     memo: { cut: ['Interrupteur ouvert', 'I_C = 0'], act: ['Résistance réglée par I_B', 'I_C ≈ β I_B'], sat: ['Interrupteur fermé', 'V_CE ≈ 0'] }, memoTag: 'image mémo · modèle : fig. 4.10',
     pre: { A: 'A<span class="ixe-long"> · blocage</span>', B: 'B', C: 'C<span class="ixe-long"> · actif</span>', D: 'D', E: 'E<span class="ixe-long"> · saturation</span>' }
   };
@@ -180,7 +180,7 @@
     function tag(A, x, y, t, attrs) { return K.text(A.top, A.X(x), A.Y(y), t, Object.assign({ 'font-size': fs, fill: '#5a6a80', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 }, attrs || {})); }
     function draw(D) {
       var q = solve(D.VBB, D.RB, D.VCC, D.RC, D.BF), reg = region(q), col = COL[reg];
-      var G = ghost && gq ? ghost : null;
+      var G = null; // état précédent non dessiné (retiré à la demande) ; il sert seulement aux ▲/▼
       /* ---- sortie ---- */
       var A = Aout; A.draw();
       K.sv('rect', { x: A.X(0), y: A.Y(Y_OUT), width: A.X(0.4) - A.X(0), height: A.Y(0) - A.Y(Y_OUT), fill: '#FDF3E7' }, A.c);
