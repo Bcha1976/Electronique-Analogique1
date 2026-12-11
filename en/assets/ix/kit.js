@@ -65,6 +65,8 @@
     '.ixe-badge small{font-weight:600;letter-spacing:0;font-size:.8em;margin-left:6px}',
     '.ixe-tag.ixe-nc{text-transform:none;font-size:13px}',
     '.ixe-phb>.ixe-b{margin-left:auto;padding:2px 8px;font-size:12px}',
+    '.ixe-lg{display:inline-flex;flex-wrap:wrap;gap:2px 12px;font-weight:400;letter-spacing:0;font-size:12px;color:#1d2430}',
+    '.ixe-lg>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}',
     /* image mémo : surgit au centre quand l'état change, puis se range dans un coin (cliquer la rappelle) */
     '.ixe-pop{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid currentColor;border-radius:10px;box-shadow:0 4px 16px rgba(20,40,70,.22);padding:6px 10px;right:calc(var(--r,14px) + 6px);top:calc(var(--t,24px) + 6px);transform-origin:top right;transition:padding .3s,gap .3s;cursor:pointer;pointer-events:auto;max-width:60%}',
     '.ixe-pop svg{width:clamp(30px,5.5vh,52px);height:auto;flex:none}',
