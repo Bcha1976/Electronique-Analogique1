@@ -601,172 +601,11 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <figcaption><b>Figure 5.6.</b> <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="6.3ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2784.6 1000" xmlns:xlink="http://www.w3.org/1999/xlink"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><use data-c="1D463" xlink:href="#MJX-TEX-I-1D463"></use></g><g data-mml-node="TeXAtom" transform="translate(518,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D436" xlink:href="#MJX-TEX-I-1D436"></use></g><g data-mml-node="mi" transform="translate(760,0)"><use data-c="1D438" xlink:href="#MJX-TEX-I-1D438"></use></g></g></g><g data-mml-node="mo" transform="translate(1645.6,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(2034.6,0)"><use data-c="1D461" xlink:href="#MJX-TEX-I-1D461"></use></g><g data-mml-node="mo" transform="translate(2395.6,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g></g></g></svg></mjx-container></span> of the common emitter for three source amplitudes, calculated with the exponential law of the transistor. At 12 mV, the output is almost sinusoidal; at 42 mV (the limit the linear model would predict), it is very asymmetrical; at 300 mV, it is clipped at cut-off (8.75 V) and at saturation (0.2 V).</figcaption></figure>
 <p>In this stage, it is therefore distortion, and not clipping, that sets the useful amplitude: a few tenths of a volt at the output, that is 4 to 18 times less than the limit of the AC load line.</p>
 <div class="lab" id="xb">
-  <h3>Signal swing, distortion and clipping</h3>
-  <p style="font-size:16px;color:var(--muted)">Common emitter of section 5.4 (V<sub>CC</sub> = 12 V, R<sub>1</sub> = 47 kΩ, R<sub>C</sub> = 2.2 kΩ, R<sub>E</sub> = 1 kΩ, β = 100, R<sub>s</sub> = 1 kΩ, V<sub>T</sub> = 25.85 mV). The transistor follows its exponential law, not the linear model. The orange dot sweeps the dynamic load line in step with the signal; the dashed curve is what the small-signal model would predict. Increase the amplitude: distortion appears well before clipping, unless part of R<sub>E</sub> is left unbypassed.</p>
-  <div class="ctrls">
-    <label class="ctrl" for="xb-vs"><span>Source amplitude v̂<sub>s</sub></span> <output id="xb-vso">20 mV</output><input id="xb-vs" type="range" min="0" max="100" step="any" value="55"></label>
-    <label class="ctrl" for="xb-rl"><span>Load R<sub>L</sub></span> <output id="xb-rlo">1 kΩ</output><input id="xb-rl" type="range" min="0" max="100" step="any" value="23.2"></label>
-    <label class="ctrl" for="xb-re1"><span>Unbypassed R<sub>E1</sub></span> <output id="xb-re1o">0 Ω</output><input id="xb-re1" type="range" min="0" max="470" step="10" value="0"></label>
-    <label class="ctrl" for="xb-r2"><span>R<sub>2</sub> (moves Q)</span> <output id="xb-r2o">10 kΩ</output><input id="xb-r2" type="range" min="6" max="20" step="0.1" value="10"></label>
+    <h3>Signal swing, distortion and clipping</h3>
+    <p style="font-size:16px;color:var(--muted)">Common emitter of section 5.4 (V<sub>CC</sub> = 12 V, R<sub>1</sub> = 47 kΩ, R<sub>C</sub> = 2.2 kΩ, R<sub>E</sub> = 1 kΩ, β = 100, R<sub>s</sub> = 1 kΩ, V<sub>T</sub> = 25.85 mV). The transistor follows its exponential law, not the linear model. The orange dot sweeps the dynamic load line in step with the signal; the dashed curve is what the small-signal model would predict. Increase the amplitude: distortion appears well before clipping, unless part of R<sub>E</sub> is left unbypassed.</p>
+    <div class="ix" data-ix="x-excursion"></div>
   </div>
-  <div class="presets" role="group" aria-label="Presets">
-    <button type="button" data-p="cours" aria-pressed="true">Course stage</button>
-    <button type="button" data-p="lin">Small signal (2 mV)</button>
-    <button type="button" data-p="lim">Limit of the linear model (42 mV)</button>
-    <button type="button" data-p="ecr">Clipping (300 mV)</button>
-    <button type="button" data-p="re1">R<sub>E1</sub> = 220 Ω</button>
-  </div>
-  <div class="tog"><label class="tgl"><input type="checkbox" id="xb-sat" checked=""><span>V<sub>CE,sat</sub> = 0.2 V (otherwise ≈ 0)</span></label>
-    <button type="button" id="xb-play" class="xbtn" aria-pressed="true">Pause</button></div>
-  <canvas id="xb-plan" width="800" height="380" aria-label="i_C, v_CE plane: static line, dynamic line, point Q and instantaneous point"></canvas>
-  <canvas id="xb-temps" width="800" height="300" aria-label="Voltage v_CE versus time, exponential model and linear model"></canvas>
-  <div class="vals">
-    <div class="val"><span class="nt">Q (I<sub>C</sub>; V<sub>CE</sub>)</span><b id="xb-q">—</b></div>
-    <div class="val"><span class="nt">R<sub>ac</sub> = R<sub>C</sub> ∥ R<sub>L</sub></span><b id="xb-rac">—</b></div>
-    <div class="val"><span class="nt">Cut-off limit</span><b id="xb-lb">—</b></div>
-    <div class="val"><span class="nt">Saturation limit</span><b id="xb-ls">—</b></div>
-    <div class="val"><span class="nt">v<sub>o</sub>/v<sub>s</sub> (linear, r<sub>o</sub> neglected)</span><b id="xb-g">—</b></div>
-    <div class="val"><span class="nt">v<sub>o</sub> peak + / −</span><b id="xb-vo">—</b></div>
-    <div class="val"><span class="nt">Harmonic 2</span><b id="xb-hd">—</b></div>
-    <div class="val"><span class="nt">Diagnostic</span><b id="xb-st" style="font-size:15px">—</b></div>
-  </div>
-</div>
-<script>
-(function(){
-  // point mis en évidence : halo, anneau blanc, disque plein (visible quand il se déplace)
-  // échelles arrondies (moins de sauts d'échelle) ; data-sc publie l'échelle : le « fantôme » n'est montré que si elle n'a pas changé
-  const niceUp=v=>{const e=Math.pow(10,Math.floor(Math.log10(v))), m=v/e; return [1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(k=>k>=m-1e-9)*e;};
-  const qdot=(c,x,y,col,r)=>{r=r||8;c.save();c.globalAlpha=.22;c.fillStyle=col;c.beginPath();c.arc(x,y,r+7,0,7);c.fill();c.globalAlpha=1;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=2.5;c.strokeStyle='#FFFFFF';c.stroke();c.restore();};
-  const VCC=12, R1=47e3, RC=2.2e3, RE=1e3, B=100, VT=0.02585, RS=1e3, VBE=0.7, N=240;
-  const $=id=>document.getElementById(id);
-  const fmt=(x,d)=>x.toFixed(d).replace('-','−');
-  const fV=v=>Math.abs(v)<1?fmt(v*1000,Math.abs(v)<0.01?1:0)+' mV':fmt(v,2)+' V';
-  const fR=r=>r>=1000?fmt(r/1000,r>=10000?1:2).replace(/\.?0+$/,'')+' kΩ':Math.round(r)+' Ω';
-  const vsOf=p=>0.5e-3*Math.pow(2000,p/100), pOfVs=v=>100*Math.log(v/0.5e-3)/Math.log(2000);
-  const rlOf=p=>300*Math.pow(100,p/100), pOfRl=r=>100*Math.log(r/300)/Math.log(100);
-  const cp=$('xb-plan'), cx=cp.getContext('2d'), ct=$('xb-temps'), tx=ct.getContext('2d');
-  let S=null, ph=0, playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, last=0;
-  if(!playing){$('xb-play').textContent='Play'; $('xb-play').setAttribute('aria-pressed','false');}
-  function model(){
-    const vs=vsOf(+$('xb-vs').value), RL=rlOf(+$('xb-rl').value), RE1=+$('xb-re1').value, R2=+$('xb-r2').value*1e3;
-    const VS=$('xb-sat').checked?0.2:0;
-    const Eth=VCC*R2/(R1+R2), RB=R1*R2/(R1+R2);
-    let IB=(Eth-VBE)/(RB+(B+1)*RE), IC=B*IB, VCEQ=VCC-RC*IC-RE*IC*(B+1)/B, bias='active';
-    if(IB<=0){IC=0;VCEQ=VCC;bias='cut off';}
-    else if(VCEQ<=VS){bias='saturated';}
-    const Rac=RC*RL/(RC+RL), Rth=RS*RB/(RS+RB), k=RB/(RS+RB);
-    const gm=IC/VT, re=VT/(IC*(B+1)/B), rpi=B/gm;
-    const Rin=RB*(rpi+(B+1)*RE1)/(RB+rpi+(B+1)*RE1);
-    const AvL=RE1>0?-Rac/(re+RE1)*(B/(B+1)):-gm*Rac;
-    const glin=Rin/(RS+Rin)*AvL;
-    const out={vs,RL,RE1,R2,VS,IC,VCEQ,bias,Rac,glin,t:[],vce:[],ic:[],lin:[]};
-    if(bias!=='active'){return out;}
-    for(let n=0;n<=N;n++){
-      const th=2*Math.PI*n/N, e=k*vs*Math.sin(th);
-      // maille d'entrée : k v_s = R_th (i_C − I_C)/β + V_T ln(i_C/I_C) + R_E1 (i_C − I_C)(β+1)/β
-      let lo=1e-15, hi=IC*1e4;
-      for(let it=0;it<80;it++){const m=Math.sqrt(lo*hi);
-        const f=e-(Rth*(m-IC)/B+VT*Math.log(m/IC)+RE1*(m-IC)*(B+1)/B); if(f>0)lo=m; else hi=m;}
-      let ic=Math.sqrt(lo*hi), v=VCEQ-(ic-IC)*(Rac+RE1);
-      if(v<VS){v=VS; ic=IC+(VCEQ-VS)/(Rac+RE1);}
-      out.t.push(n/N); out.ic.push(ic); out.vce.push(VCEQ-(ic-IC)*Rac);  // tension collecteur–masse vue en sortie : V_CEQ + v_o
-      out.lin.push(VCEQ+glin*vs*Math.sin(th));
-    }
-    let a1=0,b1=0,a2=0,b2=0,mx=-1e9,mn=1e9;
-    for(let n=0;n<N;n++){const th=2*Math.PI*n/N, vo=out.vce[n]-VCEQ;
-      a1+=vo*Math.sin(th);b1+=vo*Math.cos(th);a2+=vo*Math.sin(2*th);b2+=vo*Math.cos(2*th);mx=Math.max(mx,vo);mn=Math.min(mn,vo);}
-    out.h1=Math.hypot(a1,b1)*2/N; out.hd=100*Math.hypot(a2,b2)/Math.hypot(a1,b1); out.mx=mx; out.mn=mn;
-    out.lb=IC*Rac; out.ls=-(VCEQ-VS)*Rac/(Rac+RE1);
-    return out;
-  }
-  function axes(c,W,H,L,Bm,T,Rm,xmax,ymax,xs,ys,xl,yl,ymin){
-    ymin=ymin||0;
-    const X=v=>L+v/xmax*(W-L-Rm), Y=i=>H-Bm-((i-ymin)/(ymax-ymin))*(H-Bm-T);
-    c.clearRect(0,0,W,H); c.fillStyle='#FFFFFF'; c.fillRect(0,0,W,H);
-    c.strokeStyle='#E3E9F0'; c.lineWidth=1; c.font='13px "IBM Plex Sans", Arial'; c.fillStyle='#56657A';
-    for(let y=Math.ceil(ymin/ys)*ys;y<=ymax+1e-9;y+=ys){const p=Y(y);c.beginPath();c.moveTo(L,p);c.lineTo(W-Rm,p);c.stroke();c.textAlign='right';c.fillText(fmt(y,ys<1?1:0),L-8,p+4);}
-    for(let x=0;x<=xmax+1e-9;x+=xs){const p=X(x);c.beginPath();c.moveTo(p,T);c.lineTo(p,H-Bm);c.stroke();c.textAlign='center';c.fillText(fmt(x,xs<1?((xs*10)%1?2:1):0),p,H-Bm+18);}
-    c.fillStyle='#1B2733';c.textAlign='center';c.fillText(xl,(L+W-Rm)/2,H-6);
-    c.save();c.translate(15,(H-Bm+T)/2);c.rotate(-Math.PI/2);c.fillText(yl,0,0);c.restore();
-    return {X,Y};
-  }
-  function drawPlan(s,n){
-    const W=cp.width,H=cp.height,L=58,Bm=46,T=14,Rm=16;
-    const icm=s.ic.length?Math.max(...s.ic)*1e3*1.08:0, ymax=6 /* échelle fixe (révision 2026-12) */, sc0=(cp.dataset.sc=String(ymax)), {X,Y}=axes(cx,W,H,L,Bm,T,Rm,13,ymax,2,ymax>16?4:(ymax>8?2:1),'v_CE (V)','i_C (mA)');
-    cx.save();cx.beginPath();cx.rect(L,T,W-L-Rm,H-Bm-T);cx.clip();
-    const Rdc=RC+RE*(B+1)/B;
-    cx.strokeStyle='#404040';cx.lineWidth=2;cx.beginPath();cx.moveTo(X(0),Y(VCC/Rdc*1e3));cx.lineTo(X(VCC),Y(0));cx.stroke();
-    cx.setLineDash([4,4]);cx.strokeStyle='#8A99AB';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(s.VS),Y(0));cx.lineTo(X(s.VS),Y(ymax));cx.stroke();cx.setLineDash([]);
-    if(s.bias==='active'){
-      const sl=s.Rac+s.RE1, vcut=s.VCEQ+s.IC*sl;
-      cx.strokeStyle='#1F4E79';cx.lineWidth=2;cx.beginPath();cx.moveTo(X(vcut),Y(0));cx.lineTo(X(s.VS),Y((s.IC+(s.VCEQ-s.VS)/sl)*1e3));cx.stroke();
-      // trajectoire parcourue (plan collecteur–émetteur)
-      cx.strokeStyle='rgba(197,90,17,0.55)';cx.lineWidth=6;cx.beginPath();
-      s.ic.forEach((ic,k)=>{const v=s.VCEQ-(ic-s.IC)*sl;k?cx.lineTo(X(Math.max(v,s.VS)),Y(ic*1e3)):cx.moveTo(X(Math.max(v,s.VS)),Y(ic*1e3));});cx.stroke();
-    }
-    cx.restore();
-    cx.fillStyle='#56657A';cx.textAlign='left';cx.font='13px "IBM Plex Sans", Arial';
-    cx.fillText('V_CE,sat',X(s.VS)+4,T+12);
-    cx.fillStyle='#404040';cx.textAlign='right';cx.fillText('— static line, slope −1/(R_C + R_E)',W-Rm-8,T+16);
-    cx.fillStyle='#1F4E79';cx.fillText('— dynamic line, slope −1/(R_ac + R_E1)',W-Rm-8,T+34);
-    if(s.bias!=='active'){cx.fillStyle='#C55A11';cx.textAlign='center';cx.font='15px "IBM Plex Sans", Arial';cx.fillText('Bias outside the active region: '+s.bias,W/2,H/2);return;}
-    cx.fillStyle='#1B2733';qdot(cx,X(s.VCEQ),Y(s.IC*1e3),'#1B2733',7);cx.fillStyle='#1B2733';cx.textAlign='left';cx.fillText('Q',X(s.VCEQ)+10,Y(s.IC*1e3)+20);
-    const ic=s.ic[n], v=Math.max(s.VCEQ-(ic-s.IC)*(s.Rac+s.RE1),s.VS);
-    cx.fillStyle='#C55A11';qdot(cx,X(v),Y(ic*1e3),'#C55A11',9.5);
-  }
-  function drawTemps(s,n){
-    const W=ct.width,H=ct.height,L=58,Bm=40,T=14,Rm=16;
-    const {X,Y}=axes(tx,W,H,L,Bm,T,Rm,2,13,0.25,2,'t / T','v_CE (V)');
-    if(s.bias!=='active')return;
-    tx.save();tx.beginPath();tx.rect(L,T,W-L-Rm,H-Bm-T);tx.clip();
-    const hl=(y,c)=>{tx.setLineDash([5,4]);tx.strokeStyle=c;tx.lineWidth=1;tx.beginPath();tx.moveTo(X(0),Y(y));tx.lineTo(X(2),Y(y));tx.stroke();tx.setLineDash([]);};
-    hl(s.VCEQ+s.lb,'#1F4E79');hl(s.VCEQ+s.ls,'#1F4E79');hl(s.VCEQ,'#8A99AB');
-    const path=(arr,col,w,dash)=>{tx.strokeStyle=col;tx.lineWidth=w;tx.setLineDash(dash||[]);tx.beginPath();
-      for(let p=0;p<=2*N;p++){const k=p%N, y=arr[k], x=p/N; p?tx.lineTo(X(x),Y(y)):tx.moveTo(X(x),Y(y));}tx.stroke();tx.setLineDash([]);};
-    path(s.lin,'#8A99AB',1.5,[6,5]); path(s.vce,'#C55A11',2.4);
-    const x=(n/N)+(ph>=1?1:0);
-    tx.strokeStyle='#1B2733';tx.lineWidth=1;tx.beginPath();tx.moveTo(X(x),T);tx.lineTo(X(x),H-Bm);tx.stroke();
-    tx.fillStyle='#C55A11';qdot(tx,X(x),Y(s.vce[n]),'#C55A11',9);
-    tx.restore();
-    tx.fillStyle='#1F4E79';tx.textAlign='left';tx.font='12px "IBM Plex Sans", Arial';
-    tx.fillText('cut-off limit',X(0)+4,Y(s.VCEQ+s.lb)-4);tx.fillText('saturation limit',X(0)+4,Y(s.VCEQ+s.ls)+14);
-    tx.fillStyle='#C55A11';tx.textAlign='right';tx.fillText('— exponential law',W-Rm-8,T+14);
-    tx.fillStyle='#56657A';tx.fillText('- - linear model',W-Rm-8,T+30);
-  }
-  function upd(){
-    S=model();
-    $('xb-vso').textContent=fV(S.vs); $('xb-rlo').textContent=fR(S.RL); $('xb-re1o').textContent=S.RE1+' Ω'; $('xb-r2o').textContent=fmt(S.R2/1e3,1)+' kΩ';
-    if(S.bias!=='active'){['xb-q','xb-rac','xb-lb','xb-ls','xb-g','xb-vo','xb-hd'].forEach(i=>$(i).textContent='—');$('xb-st').textContent='transistor '+S.bias;return;}
-    $('xb-q').textContent=fmt(S.IC*1e3,2)+' mA; '+fmt(S.VCEQ,2)+' V';
-    $('xb-rac').textContent=fR(S.Rac);
-    $('xb-lb').textContent='+'+fmt(S.lb,2)+' V'; $('xb-ls').textContent=fmt(S.ls,2)+' V';
-    $('xb-g').textContent=fmt(S.glin,1);
-    $('xb-vo').textContent='+'+fmt(S.mx,2)+' / '+fmt(S.mn,2)+' V';
-    $('xb-hd').textContent=fmt(S.hd,S.hd<10?1:0)+' %';
-    let st;
-    const clipC=S.mx>0.97*S.lb, clipS=S.mn<0.995*S.ls;
-    if(clipS&&clipC) st='clipping on both sides';
-    else if(clipS) st='clipping at saturation';
-    else if(clipC) st='clipping at cut-off';
-    else if(S.hd<1) st='nearly linear (H2 < 1 %)';
-    else st='distortion, no clipping';
-    $('xb-st').textContent=st;
-  }
-  function frame(ts){
-    if(playing){const dt=Math.min(0.05,(ts-last)/1000||0); ph=(ph+dt*0.45)%2;} last=ts;
-    if(S){const n=Math.floor((ph%1)*N); drawPlan(S,n); drawTemps(S,n);}
-    requestAnimationFrame(frame);
-  }
-  const P={cours:{vs:20e-3,rl:1e3,re1:0,r2:10},lin:{vs:2e-3,rl:1e3,re1:0,r2:10},lim:{vs:42e-3,rl:1e3,re1:0,r2:10},ecr:{vs:0.3,rl:1e3,re1:0,r2:10},re1:{vs:0.42,rl:1e3,re1:220,r2:10}};
-  document.querySelectorAll('#xb .presets button').forEach(b=>b.addEventListener('click',()=>{
-    const p=P[b.dataset.p]; $('xb-vs').value=pOfVs(p.vs); $('xb-rl').value=pOfRl(p.rl); $('xb-re1').value=p.re1; $('xb-r2').value=p.r2;
-    document.querySelectorAll('#xb .presets button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); upd();}));
-  ['xb-vs','xb-rl','xb-re1','xb-r2','xb-sat'].forEach(i=>$(i).addEventListener('input',()=>{document.querySelectorAll('#xb .presets button').forEach(x=>x.setAttribute('aria-pressed','false'));upd();}));
-  $('xb-play').addEventListener('click',()=>{playing=!playing;$('xb-play').textContent=playing?'Pause':'Play';$('xb-play').setAttribute('aria-pressed',playing?'true':'false');});
-  $('xb-vs').value=pOfVs(20e-3); $('xb-rl').value=pOfRl(1e3);
-  upd(); requestAnimationFrame(frame);
-})();
-</script>
+
 
 </section>
 <section id="num5.5.4asec-5-5-4where-to-place-q" class="level3 unnumbered">
@@ -1224,7 +1063,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <p>Notes to the author: <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5BAnalog%20Electronics%201%5D%20Question%20%E2%80%93%20Chapter%205%20%C2%B7%20The%20three%20amplifier%20configurations&amp;body=Page%3A%20Chapter%205%20%C2%B7%20The%20three%20amplifier%20configurations%0D%0ASection%2C%20equation%2C%20figure%20or%20exercise%3A%0D%0A%0D%0AMy%20question%3A%0D%0A%0D%0A">Question</a> · <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5BAnalog%20Electronics%201%5D%20Suggestion%20%E2%80%93%20Chapter%205%20%C2%B7%20The%20three%20amplifier%20configurations&amp;body=Page%3A%20Chapter%205%20%C2%B7%20The%20three%20amplifier%20configurations%0D%0ASection%20concerned%3A%0D%0A%0D%0AMy%20suggestion%3A%0D%0A%0D%0A">Suggestion</a> · <a href="mailto:bacem.chaabane@eniso.u-sousse.tn?subject=%5BAnalog%20Electronics%201%5D%20Error%20report%20%E2%80%93%20Chapter%205%20%C2%B7%20The%20three%20amplifier%20configurations&amp;body=Page%3A%20Chapter%205%20%C2%B7%20The%20three%20amplifier%20configurations%0D%0ASection%2C%20equation%2C%20figure%20or%20exercise%3A%0D%0A%0D%0ADescription%20of%20the%20error%3A%0D%0A%0D%0AProposed%20correction%20%28optional%29%3A%0D%0A%0D%0A">Report an error</a>
 </p>
 </div>
-<script src="assets/site.js"></script><script src="../assets/menu3d.js"></script><script>
+<script src="assets/site.js"></script><script src="../assets/menu3d.js"></script><script src="assets/ix/kit.js"></script><script src="assets/ix/x-excursion.js"></script><script>
 (function(){
   var imgs=[].slice.call(document.querySelectorAll('figure .paper img'));
   if(!imgs.length) return;

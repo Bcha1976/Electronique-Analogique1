@@ -1,8 +1,9 @@
 /* Chapitre 3 : quatre modèles de diode, un même circuit (E_0, R, diode).
    Modèles du cours (section 3.3) : idéale (v = 0 si passante), seuil V_0, seuil et résistance i = (v − V_0)/r_D,
    et le modèle exponentiel i = I_S (e^{v/(nV_T)} − 1) avec I_S = 8,7 fA, n = 1, V_T = 25,85 mV.
-   Valeurs du chapitre 1 : V_0 = 0,65 V, r_D = 12 Ω ; E_0 = 5 V, R = 1 kΩ -> seuil + r_D : 4,30 mA et 0,702 V.
-   Révision 2026-12 : tout sur un écran, plein écran, axes fixes (vue complète ou coude ; trois échelles de courant,
+   Valeurs du chapitre 1 : V_0 = 0,65 V, r_D = 12 Ω ; E_0 = 5 V, R = 1 kΩ -> seuil + r_D : 4,30 mA et 0,702 V (préréglage).
+   Départ (révision 2026-12) : E_0 = 1,5 V dans la vue 0–2 V, pour voir ensemble le coude et le point E_0 de la droite.
+   Révision 2026-12 : tout sur un écran, plein écran, axes fixes (vue complète ou coude ; trois échelles de courant (0–2 / 12,5 / 125 mA),
    choisies par bouton ou par préréglage, jamais en direct), barres de courant avec le schéma de chaque modèle
    (cliquer une barre masque ou montre le modèle), ligne d'équations compacte. Même fichier pour FR et EN. */
 (function () {
@@ -10,14 +11,14 @@
   window.IX = window.IX || {};
   var IS = 8.7e-15, VT = 0.02585;
   var XV = [{ x: [-0.05, 1.0], xt: [0, 0.2, 0.4, 0.6, 0.8, 1], d: 1 }, { x: [-0.1, 2.0], xt: [0, 0.5, 1, 1.5, 2], d: 1 }, { x: [-0.25, 10.5], xt: [0, 2, 4, 6, 8, 10], d: 0 }];
-  var YV = [{ m: 1.25, yt: [0, 0.25, 0.5, 0.75, 1, 1.25], d: 2 }, { m: 12.5, yt: [0, 2, 4, 6, 8, 10, 12], d: 0 }, { m: 125, yt: [0, 25, 50, 75, 100, 125], d: 0 }];
+  var YV = [{ m: 2, yt: [0, 0.5, 1, 1.5, 2], d: 1 }, { m: 12.5, yt: [0, 2, 4, 6, 8, 10, 12], d: 0 }, { m: 125, yt: [0, 25, 50, 75, 100, 125], d: 0 }];
   var EN = (document.documentElement.lang || 'fr').indexOf('en') === 0;
   var L = EN ? {
     names: { id: 'ideal', s: 'threshold V_0', sr: 'threshold + r_D', ex: 'exponential' },
-    pre: [['Course example', 'E_0 = 5 V, R = 1 kΩ, V_0 = 0.65 V, r_D = 12 Ω'], ['Low voltage (1 V)', 'E_0 = 1 V: the ideal model is far off'],
+    pre: [['Start (1.5 V)', 'E_0 = 1.5 V, R = 1 kΩ: the knee and the source fit in the 0–2 V view'], ['Course example (5 V)', 'E_0 = 5 V, R = 1 kΩ, V_0 = 0.65 V, r_D = 12 Ω (full view)'], ['Low voltage (1 V)', 'E_0 = 1 V: the ideal model is far off'],
           ['Small resistance (47 Ω)', 'R = 47 Ω: r_D matters'], ['High voltage (10 V)', 'E_0 = 10 V: all models agree']],
     tab: 'Presets', pA: 'THE MODELS AND THE LOAD LINE', pB: 'CURRENT GIVEN BY EACH MODEL', xs: ['view 0–1 V (knee)', 'view 0–2 V', 'view 0–10 V (all)'],
-    ys: ['scale 0–1.25 mA', 'scale 0–12.5 mA', 'scale 0–125 mA'], ref: 'reference', tap: 'tap a bar to hide or show a model',
+    ys: ['scale 0–2 mA', 'scale 0–12.5 mA', 'scale 0–125 mA'], ref: 'reference', tap: 'tap a bar to hide or show a model',
     off: 'Q off the chart: change the scale', ll: 'load line',
     v: { cut: 'E_0 below the threshold: the diode is off; only the ideal model believes it conducts.', id: 'Voltages not large compared with 0.7 V: the ideal model is %% off. Use at least the threshold.',
          rd: 'Small resistance, strong current: the slope of the diode matters; only “threshold + r_D” follows the exponential model.', big: 'Large voltage compared with 0.7 V: even the ideal model is within %%. The simplest model is enough.',
@@ -26,10 +27,10 @@
     cap: 'The exponential model is the course diode (<i>I</i><sub>S</sub> = 8.7 fA, <i>n</i> = 1, <i>V</i><sub>T</sub> = 25.85 mV); it is the reference for the errors. Each point <i>Q</i> is where the load line <i>i</i> = (<i>E</i><sub>0</sub> − <i>v</i>)/<i>R</i> meets the model of the same colour. Fixed axes: change the view or the scale with the buttons.'
   } : {
     names: { id: 'idéale', s: 'seuil V_0', sr: 'seuil + r_D', ex: 'exponentiel' },
-    pre: [['Exemple du cours', 'E_0 = 5 V, R = 1 kΩ, V_0 = 0,65 V, r_D = 12 Ω'], ['Petite tension (1 V)', 'E_0 = 1 V : l’idéale se trompe beaucoup'],
+    pre: [['Départ (1,5 V)', 'E_0 = 1,5 V, R = 1 kΩ : le coude et la source tiennent dans la vue 0–2 V'], ['Exemple du cours (5 V)', 'E_0 = 5 V, R = 1 kΩ, V_0 = 0,65 V, r_D = 12 Ω (vue complète)'], ['Petite tension (1 V)', 'E_0 = 1 V : l’idéale se trompe beaucoup'],
           ['Petite résistance (47 Ω)', 'R = 47 Ω : r_D compte'], ['Grande tension (10 V)', 'E_0 = 10 V : tous les modèles se rejoignent']],
     tab: 'Préréglages', pA: 'LES MODÈLES ET LA DROITE DE CHARGE', pB: 'COURANT DONNÉ PAR CHAQUE MODÈLE', xs: ['vue 0–1 V (coude)', 'vue 0–2 V', 'vue 0–10 V (tout)'],
-    ys: ['échelle 0–1,25 mA', 'échelle 0–12,5 mA', 'échelle 0–125 mA'], ref: 'référence', tap: 'toucher une barre masque ou montre le modèle',
+    ys: ['échelle 0–2 mA', 'échelle 0–12,5 mA', 'échelle 0–125 mA'], ref: 'référence', tap: 'toucher une barre masque ou montre le modèle',
     off: 'Q hors cadre : changez l’échelle', ll: 'droite de charge',
     v: { cut: 'E_0 est sous le seuil : la diode est bloquée ; seul le modèle idéal la croit passante.', id: 'Tensions pas grandes devant 0,7 V : l’idéale se trompe de %%. Il faut au moins le seuil.',
          rd: 'Petite résistance, fort courant : la pente de la diode compte ; seul « seuil + r_D » suit le modèle exponentiel.', big: 'Grande tension devant 0,7 V : même l’idéale donne le courant à %% près. Le plus simple suffit.',
@@ -39,7 +40,7 @@
   };
   var M = [{ k: 'id', col: '#8a94a6', dash: '2 3' }, { k: 's', col: '#2E7D4F', dash: '7 4' }, { k: 'sr', col: '#D9771A', dash: '' }, { k: 'ex', col: '#1F3A5F', dash: '' }];
   // préréglages : valeurs, vue (0 coude, 1 tout) et échelle de courant
-  var PRE = [{ v: { E0: 5, R: 1000, V0: 0.65, rD: 12 }, xv: 0, yv: 1 }, { v: { E0: 1, R: 1000, V0: 0.65, rD: 12 }, xv: 0, yv: 0 },
+  var PRE = [{ v: { E0: 1.5, R: 1000, V0: 0.65, rD: 12 }, xv: 1, yv: 0 }, { v: { E0: 5, R: 1000, V0: 0.65, rD: 12 }, xv: 2, yv: 1 }, { v: { E0: 1, R: 1000, V0: 0.65, rD: 12 }, xv: 0, yv: 0 },
              { v: { E0: 5, R: 47, V0: 0.65, rD: 12 }, xv: 1, yv: 2 }, { v: { E0: 10, R: 1000, V0: 0.65, rD: 12 }, xv: 2, yv: 1 }];
   /* schéma de chaque modèle (pour la mémoire) : interrupteur fermé, source V_0, source + r_D, diode */
   function icon(k, col) {
@@ -53,8 +54,8 @@
 
   window.IX['diode-modeles'] = function mount(root) {
     var K = window.IX._ea; K.css();
-    var S = { E0: 5, R: 1000, V0: 0.65, rD: 12 }, show = { id: true, s: true, sr: true, ex: true };
-    var ctl, anim, box, aA, A, bars, verdict, eq, xb, yb, fs = 11, xv = 0, yv = 1, prev = null, pq = null, cur = copy(S), lastT = 0, rows = {};
+    var S = { E0: 1.5, R: 1000, V0: 0.65, rD: 12 }, show = { id: true, s: true, sr: true, ex: true };
+    var ctl, anim, box, aA, A, bars, verdict, eq, xb, yb, fs = 11, xv = 1, yv = 0, prev = null, pq = null, cur = copy(S), lastT = 0, rows = {};
     function copy(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
     function solve(D) {
       var E = D.E0, R = D.R, out = {};
@@ -87,8 +88,8 @@
       var pA = K.el('div', { cls: 'ixe-panel ixe-main' }, box);
       var hA = K.el('div', { cls: 'ixe-ph ixe-phb' }, pA); K.el('span', {}, hA, K.lab(L.pA));
       var vb = K.el('span', { cls: 'ixe-pre', style: 'margin-left:auto' }, hA);
-            xb = K.cycle(vb, L.xs, function (i) { xv = i; layout(); }, 0);
-      yb = K.cycle(vb, L.ys, function (i) { yv = i; layout(); }, 1);
+            xb = K.cycle(vb, L.xs, function (i) { xv = i; layout(); }, 1);
+      yb = K.cycle(vb, L.ys, function (i) { yv = i; layout(); }, 0);
       aA = K.area(pA);
       var side = K.el('div', { cls: 'ixe-side' }, box);
       var pB = K.el('div', { cls: 'ixe-panel' }, side);
