@@ -5,7 +5,7 @@
    Dans l'application installée, site.js demande « warm » : tout le cours de la langue (pages, quiz,
    interactifs, figures, PDF, diapositives) est téléchargé une fois, pour un usage entièrement hors ligne.
    Après un changement de cette stratégie ou de la liste PRECACHE, augmenter VERSION. */
-var VERSION = 'ea1-v3';
+var VERSION = 'ea1-v3-r1';
 var CACHE = VERSION;
 var PRECACHE = [
   './', 'index.html', 'en/index.html',
